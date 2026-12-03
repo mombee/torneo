@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Torneo 3v3 - Edición Mundial 26</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,6 +14,11 @@
             --wc-blue: #00b4d8;
             --wc-purple: #6d28d9;
             --wc-gold: #d4af37;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -76,6 +81,9 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #ff1e42;
         }
+        /* Ocultar scrollbar en barras horizontales móviles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* ==========================================
            MODO NOCTURNO (DARK MODE)
@@ -256,7 +264,7 @@
 
         /* Cinta de bloques de color (7 colores) */
         .wc26-ribbon {
-            height: 8px;
+            height: 6px;
             background: linear-gradient(90deg,
                 var(--wc-red) 0 14.28%,
                 var(--wc-orange) 14.28% 28.56%,
@@ -266,20 +274,38 @@
                 var(--wc-blue) 71.4% 85.68%,
                 var(--wc-purple) 85.68% 100%);
         }
+        @media (min-width: 640px) {
+            .wc26-ribbon { height: 8px; }
+        }
 
         /* ---------- TARJETAS / PANELES: bordes gruesos + sombra sólida ---------- */
         .rounded-2xl.shadow-md,
         .rounded-2xl.shadow-sm {
             border: 2.5px solid var(--wc-black) !important;
-            border-radius: 1.4rem !important;
-            box-shadow: 6px 6px 0 var(--wc-black) !important;
+            border-radius: 1.2rem !important;
+            box-shadow: 4px 4px 0 var(--wc-black) !important;
+        }
+        @media (min-width: 640px) {
+            .rounded-2xl.shadow-md,
+            .rounded-2xl.shadow-sm {
+                border-radius: 1.4rem !important;
+                box-shadow: 6px 6px 0 var(--wc-black) !important;
+            }
         }
         /* Cada panel principal rota un color de sombra distinto */
-        #setup-view > div:first-child > .bg-white:nth-child(1) { box-shadow: 6px 6px 0 var(--wc-pink) !important; }
-        #setup-view > div:first-child > .bg-white:nth-child(2) { box-shadow: 6px 6px 0 var(--wc-yellow) !important; }
-        #setup-view > div:last-child .bg-white { box-shadow: 6px 6px 0 var(--wc-cyan) !important; }
-        #tab-stats .lg\:col-span-2 { box-shadow: 6px 6px 0 var(--wc-green) !important; }
-        #tab-stats .grid > .bg-white:not(.lg\:col-span-2) { box-shadow: 6px 6px 0 var(--wc-purple) !important; }
+        #setup-view > div:first-child > .bg-white:nth-child(1) { box-shadow: 4px 4px 0 var(--wc-pink) !important; }
+        #setup-view > div:first-child > .bg-white:nth-child(2) { box-shadow: 4px 4px 0 var(--wc-yellow) !important; }
+        #setup-view > div:last-child .bg-white { box-shadow: 4px 4px 0 var(--wc-cyan) !important; }
+        #tab-stats .lg\:col-span-2 { box-shadow: 4px 4px 0 var(--wc-green) !important; }
+        #tab-stats .grid > .bg-white:not(.lg\:col-span-2) { box-shadow: 4px 4px 0 var(--wc-purple) !important; }
+
+        @media (min-width: 640px) {
+            #setup-view > div:first-child > .bg-white:nth-child(1) { box-shadow: 6px 6px 0 var(--wc-pink) !important; }
+            #setup-view > div:first-child > .bg-white:nth-child(2) { box-shadow: 6px 6px 0 var(--wc-yellow) !important; }
+            #setup-view > div:last-child .bg-white { box-shadow: 6px 6px 0 var(--wc-cyan) !important; }
+            #tab-stats .lg\:col-span-2 { box-shadow: 6px 6px 0 var(--wc-green) !important; }
+            #tab-stats .grid > .bg-white:not(.lg\:col-span-2) { box-shadow: 6px 6px 0 var(--wc-purple) !important; }
+        }
 
         /* Cabeceras de panel: negro con franja multicolor y esquina de color */
         .wc26-panel-header {
@@ -329,6 +355,10 @@
             border: 2px solid var(--wc-black) !important;
             border-radius: .75rem !important;
             background-color: #fff;
+            font-size: 16px; /* Evita zoom automático en iOS */
+        }
+        @media (min-width: 640px) {
+            input[type="text"], select { font-size: 0.875rem; }
         }
         input[type="text"]:focus, select:focus {
             box-shadow: 3px 3px 0 var(--wc-cyan) !important;
@@ -403,8 +433,14 @@
         /* Banner de campeón */
         #champion-banner {
             border: 3px solid var(--wc-black) !important;
-            border-radius: 1.6rem !important;
-            box-shadow: 8px 8px 0 var(--wc-yellow);
+            border-radius: 1.4rem !important;
+            box-shadow: 6px 6px 0 var(--wc-yellow);
+        }
+        @media (min-width: 640px) {
+            #champion-banner {
+                border-radius: 1.6rem !important;
+                box-shadow: 8px 8px 0 var(--wc-yellow);
+            }
         }
 
         /* Toast */
@@ -420,11 +456,23 @@
         #team-history-modal > div,
         #reset-modal > div {
             border: 3px solid var(--wc-black) !important;
-            border-radius: 1.6rem !important;
-            box-shadow: 10px 10px 0 var(--wc-yellow);
+            border-radius: 1.35rem !important;
+            box-shadow: 6px 6px 0 var(--wc-yellow);
         }
-        #team-history-modal > div { box-shadow: 10px 10px 0 var(--wc-pink); }
-        #reset-modal > div { box-shadow: 10px 10px 0 var(--wc-red); }
+        @media (min-width: 640px) {
+            #match-modal > div,
+            #team-history-modal > div,
+            #reset-modal > div {
+                border-radius: 1.6rem !important;
+                box-shadow: 10px 10px 0 var(--wc-yellow);
+            }
+        }
+        #team-history-modal > div { box-shadow: 6px 6px 0 var(--wc-pink); }
+        #reset-modal > div { box-shadow: 6px 6px 0 var(--wc-red); }
+        @media (min-width: 640px) {
+            #team-history-modal > div { box-shadow: 10px 10px 0 var(--wc-pink); }
+            #reset-modal > div { box-shadow: 10px 10px 0 var(--wc-red); }
+        }
 
         /* Scrollbar */
         ::-webkit-scrollbar-track { background: var(--wc-paper); }
@@ -467,10 +515,13 @@
             border: 2.5px solid var(--wc-black);
             border-radius: 1rem;
             box-shadow: 3px 3px 0 var(--chip, var(--wc-black));
-            padding: .65rem .9rem;
+            padding: .55rem .75rem;
             position: relative;
             overflow: hidden;
             min-width: 0;
+        }
+        @media (min-width: 640px) {
+            .stat-chip { padding: .65rem .9rem; }
         }
         .stat-chip::before {
             content: '';
@@ -478,18 +529,27 @@
             background: var(--chip, var(--wc-black));
         }
         .stat-chip-label {
-            font-size: 10px; font-weight: 800; letter-spacing: .12em;
+            font-size: 9px; font-weight: 800; letter-spacing: .1em;
             text-transform: uppercase; color: #64748b; padding-left: .4rem;
+        }
+        @media (min-width: 640px) {
+            .stat-chip-label { font-size: 10px; letter-spacing: .12em; }
         }
         .stat-chip-value {
             font-family: 'Barlow Condensed', sans-serif;
             font-weight: 900; font-style: italic; text-transform: uppercase;
-            font-size: 1.7rem; line-height: 1.1; padding-left: .4rem;
+            font-size: 1.4rem; line-height: 1.1; padding-left: .4rem;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
+        @media (min-width: 640px) {
+            .stat-chip-value { font-size: 1.7rem; }
+        }
         .stat-chip-sub {
-            font-size: 11px; font-weight: 600; color: #64748b; padding-left: .4rem;
+            font-size: 10px; font-weight: 600; color: #64748b; padding-left: .4rem;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        @media (min-width: 640px) {
+            .stat-chip-sub { font-size: 11px; }
         }
         .btn-ghost {
             background: #fff; color: var(--wc-black);
@@ -498,7 +558,7 @@
             border-radius: .9rem;
             font-family: 'Barlow Condensed', sans-serif;
             font-weight: 800; font-style: italic; text-transform: uppercase;
-            letter-spacing: .04em; padding: .4rem 1rem; font-size: 1.05rem;
+            letter-spacing: .04em; padding: .45rem 1rem; font-size: 1.05rem;
             transition: transform .12s ease, box-shadow .12s ease;
         }
         .btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--wc-green); }
@@ -538,7 +598,7 @@
         }
         .reg-country-grid {
             display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem;
-            max-height: 15.5rem; overflow-y: auto;
+            max-height: 14rem; overflow-y: auto;
             margin-top: .65rem; padding: .2rem .35rem .45rem .15rem;
         }
         @media (max-width: 440px) {
@@ -564,7 +624,7 @@
         .country-tile-custom b { font-size: 1.4rem; line-height: 1.45rem; font-weight: 900; }
 
         .reg-preview {
-            display: flex; align-items: center; gap: .8rem; min-height: 4.6rem;
+            display: flex; align-items: center; gap: .8rem; min-height: 4.4rem;
             padding: .65rem .9rem;
             background: var(--wc-paper);
             border: 2.5px solid var(--wc-black); border-left: 10px solid var(--team, var(--wc-black));
@@ -573,8 +633,11 @@
         .reg-preview-name {
             font-family: 'Barlow Condensed', sans-serif;
             font-weight: 900; font-style: italic; text-transform: uppercase;
-            font-size: 1.7rem; line-height: 1;
+            font-size: 1.55rem; line-height: 1;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        @media (min-width: 640px) {
+            .reg-preview-name { font-size: 1.7rem; }
         }
         .reg-preview-meta {
             display: flex; align-items: center; gap: .45rem; margin-top: .3rem;
@@ -603,10 +666,13 @@
         }
         input.reg-squad-input[type="text"] {
             flex: 1; min-width: 0; padding: .45rem .15rem;
-            font-size: .95rem; font-weight: 700;
+            font-size: 16px; font-weight: 700;
             background: transparent !important;
             border: 0 !important; border-bottom: 2px solid var(--wc-black) !important;
             border-radius: 0 !important;
+        }
+        @media (min-width: 640px) {
+            input.reg-squad-input[type="text"] { font-size: .95rem; }
         }
         input.reg-squad-input[type="text"]:focus {
             border-bottom-color: var(--wc-cyan) !important;
@@ -630,27 +696,27 @@
 
     <!-- ENCABEZADO -->
     <header class="pitch-header text-white shadow-2xl sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3.5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0">
                 <!-- Emblema Vertical inspirado en "26" de FIFA -->
-                <div class="w-12 h-14 bg-white rounded-lg flex flex-col items-center justify-center text-slate-950 font-sport font-black leading-none shadow-lg border-2 border-white relative overflow-hidden shrink-0">
-                    <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#ff1e42] via-[#00e676] to-[#00b4d8]"></div>
-                    <span class="text-[11px] tracking-tighter font-extrabold text-slate-500 mt-1">FIFA</span>
-                    <span class="text-2xl tracking-tighter font-black text-slate-950 -mt-1">26</span>
-                    <span class="text-[9px] bg-slate-950 text-[#00e676] px-1.5 py-0.2 rounded-sm font-bold tracking-widest">3V3</span>
+                <div class="w-10 h-12 sm:w-12 sm:h-14 bg-white rounded-lg flex flex-col items-center justify-center text-slate-950 font-sport font-black leading-none shadow-lg border-2 border-white relative overflow-hidden shrink-0">
+                    <div class="absolute inset-x-0 top-0 h-1 sm:h-1.5 bg-gradient-to-r from-[#ff1e42] via-[#00e676] to-[#00b4d8]"></div>
+                    <span class="text-[9px] sm:text-[11px] tracking-tighter font-extrabold text-slate-500 mt-1">FIFA</span>
+                    <span class="text-xl sm:text-2xl tracking-tighter font-black text-slate-950 -mt-1">26</span>
+                    <span class="text-[8px] sm:text-[9px] bg-slate-950 text-[#00e676] px-1 sm:px-1.5 py-0.2 rounded-sm font-bold tracking-widest">3V3</span>
                 </div>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] px-2 py-0.5 rounded bg-white/10 text-[#00e676] border border-white/10">We Are 26</span>
-                        <span class="text-xs text-slate-300 font-semibold tracking-wider uppercase" id="header-status">Fase de Inscripción</span>
+                <div class="min-w-0">
+                    <div class="flex items-center space-x-1.5 sm:space-x-2">
+                        <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-[0.25em] px-2 py-0.5 rounded bg-white/10 text-[#00e676] border border-white/10">We Are 26</span>
+                        <span class="text-[10px] sm:text-xs text-slate-300 font-semibold tracking-wider uppercase truncate" id="header-status">Fase de Inscripción</span>
                     </div>
-                    <h1 class="font-sport text-3xl sm:text-4xl font-black tracking-wide uppercase leading-none text-white mt-0.5">
+                    <h1 class="font-sport text-2xl sm:text-4xl font-black tracking-wide uppercase leading-none text-white mt-0.5 truncate">
                       <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff1e42] via-[#00e676] to-[#00b4d8]">3v3 2026</span>
                     </h1>
                 </div>
             </div>
 
-            <!-- Navegación (Oculta hasta iniciar torneo) -->
+            <!-- Navegación Desktop (Oculta hasta iniciar torneo) -->
             <nav id="main-nav" class="hidden md:flex space-x-1.5 bg-white/5 p-1.5 rounded-xl border border-white/10 backdrop-blur-md">
                 <button onclick="switchTab('tab-matches')" id="btn-tab-matches" class="nav-btn font-sport text-lg tracking-wider px-5 py-1.5 rounded-lg font-extrabold transition-all bg-[#00e676] text-slate-950 shadow-sm">Partidos</button>
                 <button onclick="switchTab('tab-standings')" id="btn-tab-standings" class="nav-btn font-sport text-lg tracking-wider px-5 py-1.5 rounded-lg font-bold text-slate-200 hover:text-white hover:bg-white/10 transition-all">Posiciones</button>
@@ -658,7 +724,7 @@
                 <button onclick="switchTab('tab-knockout')" id="btn-tab-knockout" class="nav-btn font-sport text-lg tracking-wider px-5 py-1.5 rounded-lg font-bold text-slate-200 hover:text-white hover:bg-white/10 transition-all">Fase Final</button>
             </nav>
 
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
                 <!-- Botón Modo Nocturno -->
                 <button onclick="toggleDarkMode()" id="btn-theme-toggle" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-center" title="Alternar Modo Nocturno">
                     <!-- Icono Luna (Modo Nocturno) -->
@@ -678,10 +744,11 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 16V4m0 0L8 8m4-4l4 4"></path></svg>
                 </button>
                 <input type="file" id="import-file" accept="application/json,.json" class="hidden" onchange="importBackup(event)">
-                <button onclick="loadDemoData()" id="btn-demo" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-lg border border-white/20 font-bold uppercase tracking-wider transition">
-                    Cargar 10 Equipos Demo
+                <button onclick="loadDemoData()" id="btn-demo" class="text-[11px] sm:text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 sm:px-3.5 py-2 rounded-lg border border-white/20 font-bold uppercase tracking-wider transition whitespace-nowrap">
+                    <span class="sm:hidden">10 Demo</span>
+                    <span class="hidden sm:inline">Cargar 10 Equipos Demo</span>
                 </button>
-                <button onclick="resetTournamentModal()" id="btn-reset" class="hidden text-xs bg-[#ff1e42] hover:bg-[#e01537] text-white px-3.5 py-2 rounded-lg font-bold uppercase tracking-wider transition shadow-md">
+                <button onclick="resetTournamentModal()" id="btn-reset" class="hidden text-[11px] sm:text-xs bg-[#ff1e42] hover:bg-[#e01537] text-white px-2.5 sm:px-3.5 py-2 rounded-lg font-bold uppercase tracking-wider transition shadow-md whitespace-nowrap">
                     Reiniciar
                 </button>
             </div>
@@ -689,37 +756,37 @@
         <!-- Cinta multicolor -->
         <div class="wc26-ribbon"></div>
         <!-- Nav Móvil -->
-        <div id="mobile-nav" class="hidden md:hidden bg-[#090a0f] px-2 py-2 flex justify-around border-t border-white/10">
-            <button onclick="switchTab('tab-matches')" id="m-btn-tab-matches" class="nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-extrabold bg-[#00e676] text-slate-950">Partidos</button>
-            <button onclick="switchTab('tab-standings')" id="m-btn-tab-standings" class="nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-bold text-slate-300">Posiciones</button>
-            <button onclick="switchTab('tab-stats')" id="m-btn-tab-stats" class="nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-bold text-slate-300">Goleadores</button>
-            <button onclick="switchTab('tab-knockout')" id="m-btn-tab-knockout" class="nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-bold text-slate-300">Fase Final</button>
+        <div id="mobile-nav" class="hidden md:hidden bg-[#090a0f] px-2 py-2 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar border-t border-white/10">
+            <button onclick="switchTab('tab-matches')" id="m-btn-tab-matches" class="nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-extrabold bg-[#00e676] text-slate-950 whitespace-nowrap">Partidos</button>
+            <button onclick="switchTab('tab-standings')" id="m-btn-tab-standings" class="nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-bold text-slate-300 whitespace-nowrap">Posiciones</button>
+            <button onclick="switchTab('tab-stats')" id="m-btn-tab-stats" class="nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-bold text-slate-300 whitespace-nowrap">Goleadores</button>
+            <button onclick="switchTab('tab-knockout')" id="m-btn-tab-knockout" class="nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-bold text-slate-300 whitespace-nowrap">Fase Final</button>
         </div>
     </header>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
 
         <!-- Notificación / Alerta Custom -->
-        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#090a0f] text-white px-5 py-3.5 rounded-xl shadow-2xl border-l-4 border-[#00e676] flex items-center space-x-3 transition-transform duration-300">
-            <span id="toast-msg" class="text-sm font-semibold tracking-wide">Mensaje</span>
+        <div id="toast" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden bg-[#090a0f] text-white px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl shadow-2xl border-l-4 border-[#00e676] flex items-center space-x-3 transition-transform duration-300">
+            <span id="toast-msg" class="text-xs sm:text-sm font-semibold tracking-wide">Mensaje</span>
         </div>
 
         <!-- ==========================================
              VISTA 1: CONFIGURACIÓN E INSCRIPCIÓN
         =========================================== -->
-        <div id="setup-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div id="setup-view" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
             
             <!-- Columna Izquierda: Formulario de Equipo y Reglas -->
-            <div class="lg:col-span-5 space-y-6">
+            <div class="lg:col-span-5 space-y-5 sm:space-y-6">
                 
                 <!-- Panel Inscribir Selección -->
                 <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
-                    <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
-                        <h2 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">Inscribir Selección</h2>
-                        <span class="text-xs bg-[#00e676] text-slate-950 font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">3 Jugadores</span>
+                    <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+                        <h2 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">Inscribir Selección</h2>
+                        <span class="text-[11px] sm:text-xs bg-[#00e676] text-slate-950 font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">3 Jugadores</span>
                     </div>
-                    <form id="team-form" onsubmit="addTeam(event)" class="p-5 space-y-5">
+                    <form id="team-form" onsubmit="addTeam(event)" class="p-4 sm:p-5 space-y-4 sm:space-y-5">
                         <input type="hidden" id="country-select" value="">
 
                         <!-- 1. País -->
@@ -765,7 +832,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-xl font-extrabold py-2.5 px-4 rounded-xl shadow transition duration-150 uppercase tracking-widest border-b-2 border-[#00e676]">
+                        <button type="submit" class="w-full bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-xl font-extrabold py-3 px-4 rounded-xl shadow transition duration-150 uppercase tracking-widest border-b-2 border-[#00e676]">
                             Inscribir selección
                         </button>
                     </form>
@@ -773,34 +840,34 @@
 
                 <!-- Panel Configuración de Formato -->
                 <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
-                    <div class="wc26-panel-header px-6 py-4">
-                        <h2 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">Formato del Mundial</h2>
+                    <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4">
+                        <h2 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">Formato del Mundial</h2>
                     </div>
-                    <div class="p-6 space-y-5">
+                    <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
                         
                         <!-- Selector Liga vs Copa -->
                         <div>
                             <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-2">Modalidad de Fase Regular</label>
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="format-type" value="LEAGUE" class="peer sr-only" checked onchange="updateFormatUI()">
-                                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#090a0f] peer-checked:bg-slate-900 peer-checked:text-white transition text-center">
-                                        <div class="font-sport text-2xl font-extrabold">LIGA (Todos vs Todos)</div>
-                                        <div class="text-xs opacity-75">Tabla única general</div>
+                                    <div class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#090a0f] peer-checked:bg-slate-900 peer-checked:text-white transition text-center">
+                                        <div class="font-sport text-xl sm:text-2xl font-extrabold leading-tight">LIGA (Todos vs Todos)</div>
+                                        <div class="text-[11px] sm:text-xs opacity-75">Tabla única general</div>
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="format-type" value="CUP" class="peer sr-only" onchange="updateFormatUI()">
-                                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#090a0f] peer-checked:bg-slate-900 peer-checked:text-white transition text-center">
-                                        <div class="font-sport text-2xl font-extrabold">COPA (Por Grupos)</div>
-                                        <div class="text-xs opacity-75">Zonas sorteadas al azar</div>
+                                    <div class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#090a0f] peer-checked:bg-slate-900 peer-checked:text-white transition text-center">
+                                        <div class="font-sport text-xl sm:text-2xl font-extrabold leading-tight">COPA (Por Grupos)</div>
+                                        <div class="text-[11px] sm:text-xs opacity-75">Zonas sorteadas al azar</div>
                                     </div>
                                 </label>
                             </div>
                         </div>
 
                         <!-- Opciones para LIGA -->
-                        <div id="league-options" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div id="league-options" class="space-y-3 bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1">Clasificados a Eliminatorias (Top)</label>
                                 <select id="league-qualifiers" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white font-semibold">
@@ -813,7 +880,7 @@
                         </div>
 
                         <!-- Opciones para COPA -->
-                        <div id="cup-options" class="hidden space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div id="cup-options" class="hidden space-y-4 bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1">Cantidad de Grupos</label>
                                 <select id="cup-groups" onchange="updateCupSummary()" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white font-semibold">
@@ -834,9 +901,9 @@
                             </div>
                         </div>
 
-                        <button onclick="startTournament()" class="wc26-cta-btn w-full font-sport text-2xl font-black py-3.5 px-4 rounded-xl transition duration-150 uppercase tracking-widest flex items-center justify-center space-x-2">
-                            <span>Sortear Fixture e Iniciar Mundial</span>
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                        <button onclick="startTournament()" class="wc26-cta-btn w-full font-sport text-xl sm:text-2xl font-black py-3.5 px-4 rounded-xl transition duration-150 uppercase tracking-widest flex items-center justify-center space-x-2">
+                            <span>Sortear Fixture e Iniciar</span>
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
                 </div>
@@ -846,19 +913,19 @@
             <!-- Columna Derecha: Lista de Equipos Inscritos -->
             <div class="lg:col-span-7">
                 <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 h-full flex flex-col overflow-hidden">
-                    <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
-                        <h2 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">Selecciones Confirmadas</h2>
+                    <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+                        <h2 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">Selecciones Confirmadas</h2>
                         <span id="team-count-badge" class="bg-[#00b4d8] text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">0 Equipos</span>
                     </div>
                     
-                    <div class="p-6 flex-grow">
-                        <div id="empty-teams-state" class="text-center py-16 border-2 border-dashed border-slate-200 rounded-2xl">
-                            <div class="w-16 h-16 bg-slate-950 text-[#00e676] rounded-2xl flex items-center justify-center mx-auto mb-3 font-sport text-3xl font-black shadow">26</div>
-                            <h3 class="text-slate-800 font-extrabold text-base uppercase font-sport tracking-wide text-xl">No hay selecciones registradas</h3>
-                            <p class="text-slate-500 text-xs mt-1 max-w-sm mx-auto">Utiliza el panel izquierdo para agregar países y sus 3 jugadores, o usa el botón superior "Cargar 10 Equipos Demo" para probar rápido.</p>
+                    <div class="p-4 sm:p-6 flex-grow">
+                        <div id="empty-teams-state" class="text-center py-12 sm:py-16 px-4 border-2 border-dashed border-slate-200 rounded-2xl">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-slate-950 text-[#00e676] rounded-2xl flex items-center justify-center mx-auto mb-3 font-sport text-3xl font-black shadow">26</div>
+                            <h3 class="text-slate-800 font-extrabold uppercase font-sport tracking-wide text-xl">No hay selecciones registradas</h3>
+                            <p class="text-slate-500 text-xs mt-1 max-w-sm mx-auto">Agrega países y sus 3 jugadores desde el formulario, o toca "10 Demo" arriba para probar rápido.</p>
                         </div>
 
-                        <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             <!-- Tarjetas de equipos generadas por JS -->
                         </div>
                     </div>
@@ -870,88 +937,88 @@
         <!-- ==========================================
              VISTA 2: TORNEO EN CURSO (TABS)
         =========================================== -->
-        <div id="tournament-view" class="hidden space-y-6">
+        <div id="tournament-view" class="hidden space-y-4 sm:space-y-6">
 
             <!-- TAB 1: PARTIDOS (FIXTURE) -->
-            <div id="tab-matches" class="tab-content space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-md border border-slate-200/90">
+            <div id="tab-matches" class="tab-content space-y-4 sm:space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl shadow-md border border-slate-200/90">
                     <div>
-                        <h2 class="font-sport text-3xl font-black text-slate-950 uppercase leading-none">Calendario Oficial de Partidos</h2>
-                        <p class="text-xs text-slate-500 mt-1">Filtra por fecha abajo o haz clic en cualquier encuentro para abrir el acta oficial, cargar goles y elegir al MVP.</p>
+                        <h2 class="font-sport text-2xl sm:text-3xl font-black text-slate-950 uppercase leading-none">Calendario Oficial de Partidos</h2>
+                        <p class="text-xs text-slate-500 mt-1">Toca cualquier encuentro para cargar goles, tiempo y elegir al MVP.</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <span id="matches-progress" class="font-sport text-lg font-bold bg-slate-100 text-slate-800 px-3.5 py-1 rounded-lg border border-slate-200">0 / 0 Jugados</span>
-                        <button onclick="generateKnockoutPhase()" class="bg-[#090a0f] hover:bg-slate-800 text-[#00e676] font-sport text-lg font-extrabold uppercase tracking-wider px-5 py-2 rounded-xl shadow transition border border-[#00e676]/40">
-                            Avanzar a Fase Final &rarr;
+                    <div class="flex items-center justify-between sm:justify-end gap-2 sm:space-x-3">
+                        <span id="matches-progress" class="font-sport text-base sm:text-lg font-bold bg-slate-100 text-slate-800 px-3 py-1 rounded-lg border border-slate-200 whitespace-nowrap">0 / 0 Jugados</span>
+                        <button onclick="generateKnockoutPhase()" class="bg-[#090a0f] hover:bg-slate-800 text-[#00e676] font-sport text-base sm:text-lg font-extrabold uppercase tracking-wider px-3.5 sm:px-5 py-2 rounded-xl shadow transition border border-[#00e676]/40 whitespace-nowrap">
+                            Fase Final &rarr;
                         </button>
                     </div>
                 </div>
 
                 <!-- Barra selectora de Fechas (Fecha 1, Fecha 2, etc.) -->
-                <div class="bg-white px-5 py-3.5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="bg-white px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                     <div class="flex items-center space-x-2 shrink-0">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#ff1e42]"></span>
-                        <span class="font-sport text-lg font-extrabold uppercase tracking-wider text-slate-800">Filtrar por Jornada:</span>
+                        <span class="font-sport text-base sm:text-lg font-extrabold uppercase tracking-wider text-slate-800">Jornada:</span>
                     </div>
-                    <div id="rounds-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                    <div id="rounds-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                         <!-- Botones generados dinámicamente por JS -->
                     </div>
                 </div>
 
                 <!-- Resumen rápido del torneo -->
-                <div id="summary-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <div id="summary-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
 
                 <!-- Contenedor de Partidos (Agrupados por Zona o Liga) -->
-                <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <!-- JS Inyecta los partidos aquí -->
                 </div>
             </div>
 
             <!-- TAB 2: TABLAS DE POSICIONES -->
-            <div id="tab-standings" class="tab-content hidden space-y-6">
-                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div id="tab-standings" class="tab-content hidden space-y-4 sm:space-y-6">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-md border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
                     <div>
-                        <h2 class="font-sport text-3xl font-black text-slate-950 uppercase leading-none">Posiciones Oficiales FIFA 26</h2>
+                        <h2 class="font-sport text-2xl sm:text-3xl font-black text-slate-950 uppercase leading-none">Posiciones Oficiales FIFA 26</h2>
                         <p class="text-xs text-slate-500 mt-1">
                             <span class="inline-block bg-[#00b4d8]/15 text-[#090a0f] font-extrabold px-2 py-0.5 rounded mr-1">TIP</span>
-                            Haz clic sobre cualquier selección en la tabla para ver su historial de partidos jugados y los que se vienen.
+                            Toca cualquier selección en la tabla para ver su ficha, goles y partidos.
                         </p>
                     </div>
-                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-950 bg-[#00e676]/20 border border-[#00e676] px-3.5 py-2 rounded-xl">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#00e676] inline-block"></span>
+                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-950 bg-[#00e676]/20 border border-[#00e676] px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#00e676] inline-block shrink-0"></span>
                         <span id="qualification-legend">En zona de clasificación a la siguiente fase</span>
                     </div>
                 </div>
 
                 <div class="flex justify-end">
-                    <button onclick="copyStandings()" class="btn-ghost">Copiar tabla para WhatsApp</button>
+                    <button onclick="copyStandings()" class="btn-ghost w-full sm:w-auto text-center">Copiar tabla para WhatsApp</button>
                 </div>
 
-                <div id="standings-container" class="space-y-8">
+                <div id="standings-container" class="space-y-6 sm:space-y-8">
                     <!-- JS Inyecta la(s) tabla(s) aquí -->
                 </div>
             </div>
 
             <!-- TAB 3: GOLEADORES Y FIGURAS -->
-            <div id="tab-stats" class="tab-content hidden space-y-6">
+            <div id="tab-stats" class="tab-content hidden space-y-4 sm:space-y-6">
                 <!-- Récords del torneo -->
-                <div id="records-container" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div id="records-container" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
                     
                     <!-- Tabla Goleadores -->
                     <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
-                        <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
-                            <h3 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">Bota de Oro 2026 (Goleadores)</h3>
-                            <span class="text-xs text-[#00e676] font-extrabold uppercase tracking-wider">Fase Regular + Eliminatorias</span>
+                        <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center gap-2">
+                            <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">Bota de Oro 2026</h3>
+                            <span class="text-[11px] sm:text-xs text-[#00e676] font-extrabold uppercase tracking-wider">Goleadores</span>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-base tracking-wider uppercase border-b border-slate-200">
-                                        <th class="py-3 px-4 font-extrabold w-12 text-center">Pos</th>
-                                        <th class="py-3 px-4 font-extrabold">Jugador</th>
-                                        <th class="py-3 px-4 font-extrabold">Selección</th>
-                                        <th class="py-3 px-4 font-extrabold text-center">Goles</th>
+                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-sm sm:text-base tracking-wider uppercase border-b border-slate-200">
+                                        <th class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-extrabold w-10 sm:w-12 text-center">Pos</th>
+                                        <th class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-extrabold">Jugador</th>
+                                        <th class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-extrabold">Selección</th>
+                                        <th class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-extrabold text-center">Goles</th>
                                     </tr>
                                 </thead>
                                 <tbody id="scorers-tbody" class="divide-y divide-slate-100 text-sm">
@@ -963,15 +1030,15 @@
 
                     <!-- Ranking MVP (Figuras) -->
                     <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
-                        <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
-                            <h3 class="font-sport text-2xl font-extrabold text-[#00b4d8] uppercase tracking-wider">Player of the Match (MVP)</h3>
+                        <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+                            <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-[#00b4d8] uppercase tracking-wider">Player of the Match (MVP)</h3>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-base tracking-wider uppercase border-b border-slate-200">
-                                        <th class="py-3 px-4 font-extrabold">Jugador</th>
-                                        <th class="py-3 px-4 font-extrabold text-center">Trofeos</th>
+                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-sm sm:text-base tracking-wider uppercase border-b border-slate-200">
+                                        <th class="py-2.5 sm:py-3 px-3 sm:px-4 font-extrabold">Jugador</th>
+                                        <th class="py-2.5 sm:py-3 px-3 sm:px-4 font-extrabold text-center">Trofeos</th>
                                     </tr>
                                 </thead>
                                 <tbody id="mvp-tbody" class="divide-y divide-slate-100 text-sm">
@@ -985,26 +1052,26 @@
             </div>
 
             <!-- TAB 4: FASE FINAL (ELIMINATORIAS) -->
-            <div id="tab-knockout" class="tab-content hidden space-y-6">
-                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div id="tab-knockout" class="tab-content hidden space-y-4 sm:space-y-6">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-md border border-slate-200/90 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
                     <div>
-                        <h2 class="font-sport text-3xl font-black text-slate-950 uppercase leading-none">Cuadro Eliminatorio rumbo a la Final</h2>
-                        <p class="text-xs text-slate-500 mt-1">Los cruces se arman según la posición en la tabla. En caso de empate en fase final, define quién avanza.</p>
+                        <h2 class="font-sport text-2xl sm:text-3xl font-black text-slate-950 uppercase leading-none">Cuadro Eliminatorio rumbo a la Final</h2>
+                        <p class="text-xs text-slate-500 mt-1">Los cruces se arman según la posición en la tabla. Si hay empate, define quién avanza.</p>
                     </div>
-                    <button onclick="generateKnockoutPhase(true)" class="bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-base tracking-wider font-bold uppercase px-4 py-2 rounded-xl transition border border-white/10">
-                        Actualizar / Recalcular Cruces con Tabla Actual
+                    <button onclick="generateKnockoutPhase(true)" class="w-full sm:w-auto bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-base tracking-wider font-bold uppercase px-4 py-2.5 rounded-xl transition border border-white/10 text-center">
+                        Recalcular Cruces con Tabla Actual
                     </button>
                 </div>
 
                 <!-- Banner de Campeón (Oculto hasta que haya ganador de la final) -->
-                <div id="champion-banner" class="hidden pitch-header rounded-2xl p-8 text-center text-white border-2 border-[#d4af37] shadow-2xl overflow-hidden">
-                    <div class="inline-block bg-gradient-to-r from-[#d4af37] to-[#facc15] text-slate-950 font-extrabold text-xs uppercase px-4 py-1 rounded-full mb-2 tracking-widest">World Champions 2026 • 3v3</div>
-                    <h3 id="champion-name" class="font-sport text-6xl sm:text-7xl font-black uppercase text-white leading-none my-2 tracking-wide">ARGENTINA</h3>
-                    <p id="champion-players" class="text-sm text-[#00e676] font-bold tracking-wide">Integrantes: Jugador 1, Jugador 2, Jugador 3</p>
+                <div id="champion-banner" class="hidden pitch-header rounded-2xl p-6 sm:p-8 text-center text-white border-2 border-[#d4af37] shadow-2xl overflow-hidden">
+                    <div class="inline-block bg-gradient-to-r from-[#d4af37] to-[#facc15] text-slate-950 font-extrabold text-[11px] sm:text-xs uppercase px-3.5 sm:px-4 py-1 rounded-full mb-2 tracking-widest">World Champions 2026 • 3v3</div>
+                    <h3 id="champion-name" class="font-sport text-5xl sm:text-7xl font-black uppercase text-white leading-none my-2 tracking-wide break-words">ARGENTINA</h3>
+                    <p id="champion-players" class="text-xs sm:text-sm text-[#00e676] font-bold tracking-wide">Integrantes: Jugador 1, Jugador 2, Jugador 3</p>
                 </div>
 
                 <!-- Contenedor del Bracket -->
-                <div id="knockout-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div id="knockout-container" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                     <!-- JS Inyecta Cuartos, Semis, Final -->
                 </div>
             </div>
@@ -1016,69 +1083,69 @@
     <!-- ==========================================
          MODAL: HISTORIAL Y PRÓXIMOS PARTIDOS DE EQUIPO
     =========================================== -->
-    <div id="team-history-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+    <div id="team-history-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto sm:my-8">
             <!-- Header del Equipo -->
-            <div class="wc26-panel-header px-6 py-5 flex justify-between items-center">
-                <div class="flex items-center space-x-4">
-                    <span id="th-badge" class="font-sport text-3xl font-black px-3.5 py-1 rounded-xl border-2 border-white/20 shadow-lg">ARG</span>
-                    <div>
+            <div class="wc26-panel-header px-4 sm:px-6 py-4 sm:py-5 flex justify-between items-center gap-2">
+                <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
+                    <span id="th-badge" class="font-sport text-2xl sm:text-3xl font-black px-2.5 sm:px-3.5 py-1 rounded-xl border-2 border-white/20 shadow-lg shrink-0">ARG</span>
+                    <div class="min-w-0">
                         <div class="flex items-center space-x-2">
-                            <span id="th-group" class="text-[11px] font-extrabold uppercase tracking-widest text-[#00e676]">Grupo A</span>
+                            <span id="th-group" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#00e676]">Grupo A</span>
                             <span id="th-pos-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-white/10 text-white px-2 py-0.5 rounded">Posición #1</span>
                         </div>
-                        <h3 id="th-name" class="font-sport text-3xl sm:text-4xl font-black text-white uppercase leading-none mt-0.5">Argentina</h3>
+                        <h3 id="th-name" class="font-sport text-2xl sm:text-4xl font-black text-white uppercase leading-none mt-0.5 truncate">Argentina</h3>
                     </div>
                 </div>
-                <button onclick="closeTeamHistoryModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                <button onclick="closeTeamHistoryModal()" class="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
             <!-- Cuerpo del Modal -->
-            <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+            <div class="p-4 sm:p-6 space-y-4 sm:space-y-6 max-h-[75vh] sm:max-h-[80vh] overflow-y-auto">
                 
                 <!-- Resumen Estadístico y Plantel -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
                     <!-- Estadísticas Rápidas -->
-                    <div id="th-stats-bar" class="lg:col-span-7 bg-[#090a0f] text-white rounded-xl p-4 grid grid-cols-4 sm:grid-cols-8 gap-2 text-center items-center border border-slate-800">
+                    <div id="th-stats-bar" class="lg:col-span-7 bg-[#090a0f] text-white rounded-xl p-3 sm:p-4 grid grid-cols-4 sm:grid-cols-8 gap-2 text-center items-center border border-slate-800">
                         <!-- Inyectado por JS -->
                     </div>
                     <!-- Convocados y sus goles -->
-                    <div class="lg:col-span-5 bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col justify-center">
+                    <div class="lg:col-span-5 bg-slate-50 rounded-xl p-3 sm:p-3.5 border border-slate-200 flex flex-col justify-center">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Plantel Convocado (Goles / MVP)</div>
-                        <div id="th-players-list" class="grid grid-cols-3 gap-2">
+                        <div id="th-players-list" class="grid grid-cols-3 gap-1.5 sm:gap-2">
                             <!-- Inyectado por JS -->
                         </div>
                     </div>
                 </div>
 
                 <!-- Columnas: Historial Jugados vs Próximos Partidos -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <!-- Columna 1: Partidos Jugados -->
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50 flex flex-col">
-                        <div class="bg-slate-900 text-white px-4 py-3 flex justify-between items-center border-b-2 border-[#00e676]">
+                        <div class="bg-slate-900 text-white px-4 py-2.5 sm:py-3 flex justify-between items-center border-b-2 border-[#00e676]">
                             <div class="flex items-center space-x-2">
                                 <span class="w-2 h-2 rounded-full bg-[#00e676]"></span>
-                                <h4 class="font-sport text-xl font-extrabold uppercase tracking-wider">Historial de Partidos Jugados</h4>
+                                <h4 class="font-sport text-lg sm:text-xl font-extrabold uppercase tracking-wider">Historial Jugados</h4>
                             </div>
                             <span id="th-played-count" class="text-xs font-extrabold text-[#00e676]">0</span>
                         </div>
-                        <div id="th-played-list" class="p-4 space-y-3 flex-grow">
+                        <div id="th-played-list" class="p-3 sm:p-4 space-y-2.5 sm:space-y-3 flex-grow">
                             <!-- Inyectado por JS -->
                         </div>
                     </div>
 
                     <!-- Columna 2: Próximos Partidos -->
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50 flex flex-col">
-                        <div class="bg-slate-900 text-white px-4 py-3 flex justify-between items-center border-b-2 border-[#00b4d8]">
+                        <div class="bg-slate-900 text-white px-4 py-2.5 sm:py-3 flex justify-between items-center border-b-2 border-[#00b4d8]">
                             <div class="flex items-center space-x-2">
                                 <span class="w-2 h-2 rounded-full bg-[#00b4d8]"></span>
-                                <h4 class="font-sport text-xl font-extrabold uppercase tracking-wider">Próximos Partidos (Por Jugar)</h4>
+                                <h4 class="font-sport text-lg sm:text-xl font-extrabold uppercase tracking-wider">Próximos Partidos</h4>
                             </div>
                             <span id="th-upcoming-count" class="text-xs font-extrabold text-[#00b4d8]">0</span>
                         </div>
-                        <div id="th-upcoming-list" class="p-4 space-y-3 flex-grow">
+                        <div id="th-upcoming-list" class="p-3 sm:p-4 space-y-2.5 sm:space-y-3 flex-grow">
                             <!-- Inyectado por JS -->
                         </div>
                     </div>
@@ -1087,10 +1154,10 @@
             </div>
 
             <!-- Footer -->
-            <div class="bg-slate-100 px-6 py-3.5 border-t border-slate-200 flex justify-between items-center">
-                <span class="text-xs text-slate-500">Puedes hacer clic en cualquier partido de la lista para cargar o editar su resultado.</span>
-                <button type="button" onclick="closeTeamHistoryModal()" class="bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-base font-extrabold uppercase tracking-wider px-5 py-2 rounded-xl transition">
-                    Cerrar Ficha
+            <div class="bg-slate-100 px-4 sm:px-6 py-3 border-t border-slate-200 flex justify-between items-center gap-3">
+                <span class="text-[11px] sm:text-xs text-slate-500">Toca un partido para cargar o editar su resultado.</span>
+                <button type="button" onclick="closeTeamHistoryModal()" class="bg-[#090a0f] hover:bg-slate-800 text-white font-sport text-base font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2 rounded-xl transition shrink-0">
+                    Cerrar
                 </button>
             </div>
         </div>
@@ -1099,125 +1166,125 @@
     <!-- ==========================================
          MODAL: CARGAR RESULTADO Y GOLEADORES
     =========================================== -->
-    <div id="match-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+    <div id="match-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto sm:my-8">
             
             <!-- Modal Header -->
-            <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
+            <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
                 <div>
-                    <span id="modal-match-label" class="text-xs font-extrabold text-[#00e676] uppercase tracking-widest">Grupo A - Partido 1</span>
-                    <h3 class="font-sport text-2xl font-extrabold text-white uppercase leading-none mt-0.5">Match Centre • Planilla Oficial</h3>
+                    <span id="modal-match-label" class="text-[11px] sm:text-xs font-extrabold text-[#00e676] uppercase tracking-widest">Grupo A - Partido 1</span>
+                    <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase leading-none mt-0.5">Match Centre • Planilla Oficial</h3>
                 </div>
-                <button onclick="closeMatchModal()" class="text-slate-400 hover:text-white p-1">
+                <button onclick="closeMatchModal()" class="text-slate-300 hover:text-white p-1.5">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
             <!-- Modal Body -->
-            <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+            <div class="p-4 sm:p-6 space-y-4 sm:space-y-6 max-h-[74vh] sm:max-h-[80vh] overflow-y-auto">
                 
                 <!-- Cronómetro Oficial de Partido (10:00 + Tiempo Agregado) -->
-                <div class="bg-[#090a0f] text-white rounded-xl p-3.5 border border-slate-800 shadow-inner flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="bg-white/10 px-3.5 py-1.5 rounded-lg border border-white/10 flex items-baseline space-x-2">
+                <div class="bg-[#090a0f] text-white rounded-xl p-3 sm:p-3.5 border border-slate-800 shadow-inner flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
+                    <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto space-x-3">
+                        <div class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 flex items-baseline space-x-1.5">
                             <span id="timer-display" class="font-sport text-3xl sm:text-4xl font-black tracking-wider text-[#00e676] leading-none">10:00</span>
                             <span id="timer-added-badge" class="hidden font-sport text-sm font-extrabold text-[#ff1e42] tracking-wider">+0m</span>
                         </div>
-                        <div>
+                        <div class="text-right sm:text-left">
                             <div id="timer-status-label" class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Tiempo Reglamentario</div>
-                            <div class="flex items-center space-x-1.5 mt-0.5">
-                                <span class="text-[10px] text-slate-400 uppercase font-bold">Duración:</span>
-                                <button type="button" onclick="changeBaseDuration(-1)" class="text-[10px] bg-white/10 hover:bg-white/20 px-1.5 rounded font-bold text-slate-200">-1m</button>
-                                <button type="button" onclick="changeBaseDuration(1)" class="text-[10px] bg-white/10 hover:bg-white/20 px-1.5 rounded font-bold text-slate-200">+1m</button>
+                            <div class="flex items-center justify-end sm:justify-start space-x-1.5 mt-1">
+                                <span class="text-[10px] text-slate-400 uppercase font-bold">Base:</span>
+                                <button type="button" onclick="changeBaseDuration(-1)" class="text-xs bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded font-bold text-slate-200">-1m</button>
+                                <button type="button" onclick="changeBaseDuration(1)" class="text-xs bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded font-bold text-slate-200">+1m</button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-center gap-1.5">
-                        <button type="button" id="btn-timer-toggle" onclick="toggleMatchTimer()" class="bg-[#00e676] hover:bg-[#00c865] text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-lg transition shadow">
+                    <div class="flex flex-wrap items-center justify-center w-full sm:w-auto gap-1.5">
+                        <button type="button" id="btn-timer-toggle" onclick="toggleMatchTimer()" class="bg-[#00e676] hover:bg-[#00c865] text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-lg transition shadow">
                             Iniciar
                         </button>
-                        <button type="button" onclick="resetMatchTimer()" class="bg-white/10 hover:bg-white/20 text-slate-200 font-sport text-base font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg transition" title="Reiniciar reloj">
+                        <button type="button" onclick="resetMatchTimer()" class="bg-white/10 hover:bg-white/20 text-slate-200 font-sport text-base font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg transition" title="Reiniciar reloj">
                             Reset
                         </button>
-                        <div class="h-5 w-px bg-white/15 mx-0.5"></div>
-                        <button type="button" onclick="addExtraTime(30)" class="bg-[#00b4d8]/20 hover:bg-[#00b4d8]/30 text-[#00b4d8] border border-[#00b4d8]/40 font-sport text-sm font-extrabold uppercase px-2 py-1.5 rounded-lg transition">
+                        <div class="h-5 w-px bg-white/15 mx-0.5 hidden sm:block"></div>
+                        <button type="button" onclick="addExtraTime(30)" class="bg-[#00b4d8]/20 hover:bg-[#00b4d8]/30 text-[#00b4d8] border border-[#00b4d8]/40 font-sport text-sm font-extrabold uppercase px-2.5 py-1.5 rounded-lg transition">
                             +30s
                         </button>
-                        <button type="button" onclick="addExtraTime(60)" class="bg-[#ff1e42]/20 hover:bg-[#ff1e42]/30 text-[#ff1e42] border border-[#ff1e42]/40 font-sport text-sm font-extrabold uppercase px-2 py-1.5 rounded-lg transition">
+                        <button type="button" onclick="addExtraTime(60)" class="bg-[#ff1e42]/20 hover:bg-[#ff1e42]/30 text-[#ff1e42] border border-[#ff1e42]/40 font-sport text-sm font-extrabold uppercase px-2.5 py-1.5 rounded-lg transition">
                             +1m
                         </button>
-                        <button type="button" onclick="addExtraTime(120)" class="bg-[#ff1e42]/20 hover:bg-[#ff1e42]/30 text-[#ff1e42] border border-[#ff1e42]/40 font-sport text-sm font-extrabold uppercase px-2 py-1.5 rounded-lg transition">
+                        <button type="button" onclick="addExtraTime(120)" class="bg-[#ff1e42]/20 hover:bg-[#ff1e42]/30 text-[#ff1e42] border border-[#ff1e42]/40 font-sport text-sm font-extrabold uppercase px-2.5 py-1.5 rounded-lg transition">
                             +2m
                         </button>
                     </div>
                 </div>
 
                 <!-- Marcador Global (Calculado por los goles de jugadores) -->
-                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-                    <div class="text-center flex-1">
-                        <div id="modal-home-badge" class="flex justify-center mb-2"></div>
-                        <div id="modal-home-name" class="font-sport text-2xl font-bold text-slate-900 leading-none">Argentina</div>
+                <div class="bg-slate-100 p-3 sm:p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="text-center flex-1 min-w-0">
+                        <div id="modal-home-badge" class="flex justify-center mb-1.5 sm:mb-2"></div>
+                        <div id="modal-home-name" class="font-sport text-lg sm:text-2xl font-bold text-slate-900 leading-tight truncate">Argentina</div>
                     </div>
-                    <div class="px-6 flex items-center space-x-3">
-                        <span id="modal-home-score" class="font-sport text-5xl font-bold text-slate-900 bg-white px-4 py-1 rounded-lg border border-slate-300 shadow-inner">0</span>
-                        <span class="font-sport text-2xl text-slate-400">VS</span>
-                        <span id="modal-away-score" class="font-sport text-5xl font-bold text-slate-900 bg-white px-4 py-1 rounded-lg border border-slate-300 shadow-inner">0</span>
+                    <div class="px-1 sm:px-6 flex items-center space-x-2 sm:space-x-3 shrink-0">
+                        <span id="modal-home-score" class="font-sport text-4xl sm:text-5xl font-bold text-slate-900 bg-white px-3 sm:px-4 py-1 rounded-lg border border-slate-300 shadow-inner">0</span>
+                        <span class="font-sport text-lg sm:text-2xl text-slate-400">VS</span>
+                        <span id="modal-away-score" class="font-sport text-4xl sm:text-5xl font-bold text-slate-900 bg-white px-3 sm:px-4 py-1 rounded-lg border border-slate-300 shadow-inner">0</span>
                     </div>
-                    <div class="text-center flex-1">
-                        <div id="modal-away-badge" class="flex justify-center mb-2"></div>
-                        <div id="modal-away-name" class="font-sport text-2xl font-bold text-slate-900 leading-none">Brasil</div>
+                    <div class="text-center flex-1 min-w-0">
+                        <div id="modal-away-badge" class="flex justify-center mb-1.5 sm:mb-2"></div>
+                        <div id="modal-away-name" class="font-sport text-lg sm:text-2xl font-bold text-slate-900 leading-tight truncate">Brasil</div>
                     </div>
                 </div>
 
-                <p class="text-xs text-center text-slate-500 -mt-3">Asigna los goles a cada jugador abajo; el marcador global se suma automáticamente (o agrega goles en contra/ajuste).</p>
+                <p class="text-[11px] sm:text-xs text-center text-slate-500 -mt-2">Suma los goles con + / - en cada jugador; el marcador global se actualiza solo.</p>
 
                 <!-- Goleadores por Equipo -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <!-- Jugadores Local -->
-                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+                    <div class="border border-slate-200 rounded-xl p-3.5 sm:p-4 bg-slate-50/50 space-y-2.5 sm:space-y-3">
                         <h4 id="modal-home-list-title" class="text-xs font-bold uppercase text-slate-700 border-b pb-2">Anotadores Local</h4>
-                        <div id="modal-home-players" class="space-y-2.5">
+                        <div id="modal-home-players" class="space-y-2">
                             <!-- Inputs de goles por jugador -->
                         </div>
                         <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-xs text-slate-600">
                             <span>Goles extra / En contra rival:</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustExtraGoals('home', -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                            <div class="flex items-center space-x-1.5">
+                                <button type="button" onclick="adjustExtraGoals('home', -1)" class="w-8 h-8 sm:w-6 sm:h-6 rounded-md bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                                 <span id="modal-home-extra" class="w-6 text-center font-bold">0</span>
-                                <button type="button" onclick="adjustExtraGoals('home', 1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                                <button type="button" onclick="adjustExtraGoals('home', 1)" class="w-8 h-8 sm:w-6 sm:h-6 rounded-md bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Jugadores Visitante -->
-                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+                    <div class="border border-slate-200 rounded-xl p-3.5 sm:p-4 bg-slate-50/50 space-y-2.5 sm:space-y-3">
                         <h4 id="modal-away-list-title" class="text-xs font-bold uppercase text-slate-700 border-b pb-2">Anotadores Visitante</h4>
-                        <div id="modal-away-players" class="space-y-2.5">
+                        <div id="modal-away-players" class="space-y-2">
                             <!-- Inputs de goles por jugador -->
                         </div>
                         <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-xs text-slate-600">
                             <span>Goles extra / En contra rival:</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustExtraGoals('away', -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                            <div class="flex items-center space-x-1.5">
+                                <button type="button" onclick="adjustExtraGoals('away', -1)" class="w-8 h-8 sm:w-6 sm:h-6 rounded-md bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                                 <span id="modal-away-extra" class="w-6 text-center font-bold">0</span>
-                                <button type="button" onclick="adjustExtraGoals('away', 1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                                <button type="button" onclick="adjustExtraGoals('away', 1)" class="w-8 h-8 sm:w-6 sm:h-6 rounded-md bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Desempate por Penales (Solo visible en Fase Final si hay empate) -->
-                <div id="modal-tiebreaker-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-xl">
-                    <label class="block text-xs font-bold text-amber-900 uppercase mb-2">Empate en Eliminatoria - ¿Quién avanza por penales / gol de oro?</label>
+                <div id="modal-tiebreaker-box" class="hidden bg-amber-50 border border-amber-300 p-3.5 sm:p-4 rounded-xl">
+                    <label class="block text-xs font-bold text-amber-900 uppercase mb-2">Empate en Eliminatoria - ¿Quién avanza?</label>
                     <select id="modal-knockout-winner" class="w-full rounded-lg border-amber-400 border px-3 py-2 text-sm bg-white font-bold text-slate-900">
                         <!-- Opciones llenadas por JS -->
                     </select>
                 </div>
 
                 <!-- Selección de Figura del Partido (MVP) -->
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Figura del Partido (MVP Opcional)</label>
+                <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Figura del Partido (MVP Opcional)</label>
                     <select id="modal-mvp-select" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white font-medium">
                         <option value="">-- Sin elegir figura --</option>
                     </select>
@@ -1226,16 +1293,16 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="bg-slate-100 px-6 py-4 border-t border-slate-200 flex justify-between items-center">
-                <button type="button" onclick="clearMatchResult()" class="text-xs text-[#ff1e42] hover:underline font-bold uppercase tracking-wider">
+            <div class="bg-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-2.5">
+                <button type="button" onclick="clearMatchResult()" class="text-xs text-[#ff1e42] hover:underline font-bold uppercase tracking-wider py-1.5 text-center sm:text-left">
                     Marcar como No Jugado
                 </button>
-                <div class="flex space-x-3">
-                    <button type="button" onclick="closeMatchModal()" class="px-4 py-2 rounded-lg text-xs font-bold uppercase text-slate-600 hover:bg-slate-200 transition">
+                <div class="flex space-x-2 sm:space-x-3">
+                    <button type="button" onclick="closeMatchModal()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs font-bold uppercase text-slate-600 hover:bg-slate-200 transition">
                         Cancelar
                     </button>
-                    <button type="button" onclick="saveMatchResult()" class="wc26-cta-btn px-6 py-2.5 rounded-xl font-sport text-lg font-extrabold uppercase tracking-wider shadow transition">
-                        Guardar Resultado Oficial
+                    <button type="button" onclick="saveMatchResult()" class="flex-1 sm:flex-none wc26-cta-btn px-5 sm:px-6 py-2.5 rounded-xl font-sport text-lg font-extrabold uppercase tracking-wider shadow transition text-center">
+                        Guardar Resultado
                     </button>
                 </div>
             </div>
@@ -1245,12 +1312,12 @@
 
     <!-- Modal Confirmar Reinicio -->
     <div id="reset-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 text-center space-y-4">
             <h3 class="font-sport text-3xl text-slate-900 uppercase">¿Reiniciar Torneo?</h3>
             <p class="text-xs text-slate-600">Se borrarán los partidos y resultados actuales y volverás a la pantalla de inscripción de equipos.</p>
             <div class="flex justify-center space-x-3 pt-2">
-                <button onclick="closeResetModal()" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-slate-200 text-slate-700">Cancelar</button>
-                <button onclick="confirmResetTournament()" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-rose-600 text-white shadow">Sí, Reiniciar Todo</button>
+                <button onclick="closeResetModal()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs font-bold uppercase bg-slate-200 text-slate-700">Cancelar</button>
+                <button onclick="confirmResetTournament()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs font-bold uppercase bg-rose-600 text-white shadow">Sí, Reiniciar</button>
             </div>
         </div>
     </div>
@@ -1377,9 +1444,6 @@
         let timerRunning = false;
 
         /* ==========================================================================
-           INICIALIZACIÓN Y UTILIDADES
-           ========================================================================== */
-        /* ==========================================================================
            EXTRAS: resumen, récords, forma, confeti, respaldo, copiar tabla
            ========================================================================== */
         let nextMatchId = null;
@@ -1436,7 +1500,7 @@
 
             el.innerHTML =
                 statChip('Goles totales', goals, `${played.length} partidos jugados`, '#ffd60a') +
-                statChip('Promedio por partido', avg, 'goles por encuentro', '#ff4fa3') +
+                statChip('Promedio / partido', avg, 'goles por encuentro', '#ff4fa3') +
                 statChip('Fase regular', remaining, remaining === 1 ? 'partido por jugar' : 'partidos por jugar', '#00c2e0') +
                 statChip('Goleador', topPlayer ? topPlayer.name : '—', topPlayer ? `${top.qty} goles • ${topPlayer.team.code}` : 'sin goles aún', '#00d66b');
         }
@@ -1471,7 +1535,7 @@
                 statChip('Mejor ataque', attack ? attack.team.name : '—', attack ? `${attack.gf} goles a favor` : 'sin datos', '#ff2d4b') +
                 statChip('Mejor defensa', defense ? defense.team.name : '—', defense ? `${defense.gc} en contra en ${defense.pj} PJ` : 'sin datos', '#0a84ff') +
                 statChip('Mayor goleada', bigWin && bigWin.diff > 0 ? matchLabel(bigWin.m) : '—', bigWin && bigWin.diff > 0 ? `diferencia de ${bigWin.diff}` : 'sin datos', '#ff8a00') +
-                statChip('Más goles en un partido', mostGoals && mostGoals.total > 0 ? matchLabel(mostGoals.m) : '—', mostGoals && mostGoals.total > 0 ? `${mostGoals.total} goles` : 'sin datos', '#7c3aed');
+                statChip('Más goles en partido', mostGoals && mostGoals.total > 0 ? matchLabel(mostGoals.m) : '—', mostGoals && mostGoals.total > 0 ? `${mostGoals.total} goles` : 'sin datos', '#7c3aed');
         }
 
         function launchConfetti() {
@@ -1695,7 +1759,6 @@
         }
 
         // Escudos actuales de las selecciones nacionales (SVG transparente).
-        // Fuente de los archivos: FootyLogos, que publica los escudos en alta resolución.
         const FEDERATION_LOGOS = {
             ARG: 'https://assets.footylogos.com/logos/argentina-national-team/argentina-national-team-logo-footylogos.svg',
             BRA: 'https://assets.footylogos.com/logos/brazil-national-team/brazil-national-team-logo-footylogos.svg',
@@ -1724,14 +1787,13 @@
             const fallback = `<span style="background-color:${team.colorBg || '#334155'};color:${team.colorText || '#fff'}" class="${sizeClass} inline-flex items-center justify-center rounded-xl border border-black/10 font-sport text-xs font-black shrink-0">${code}</span>`;
             if (!src) return fallback;
 
-            return `<span title="Escudo de ${team.name}" style="background-color:#fff" class="${sizeClass} inline-flex items-center justify-center rounded-xl border border-slate-200 p-1.5 shrink-0 shadow-sm overflow-hidden">
+            return `<span title="Escudo de ${team.name}" style="background-color:#fff" class="${sizeClass} inline-flex items-center justify-center rounded-xl border border-slate-200 p-1 sm:p-1.5 shrink-0 shadow-sm overflow-hidden">
                 <img src="${src}" alt="Escudo de la selección de ${team.name}" class="w-full h-full object-contain" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=&quot;background:${team.colorBg || '#334155'};color:${team.colorText || '#fff'}&quot; class=&quot;w-full h-full flex items-center justify-center font-black text-xs&quot;>${code}</span>'">
             </span>`;
         }
 
         /* ---------- Catálogo de selecciones (nombre, sigla, bandera y colores) ---------- */
         const COUNTRIES = [
-            // Las primeras 18 mantienen los colores originales
             { code: 'ARG', name: 'Argentina', iso: 'ar', bg: '#38bdf8', text: '#ffffff' },
             { code: 'BRA', name: 'Brasil', iso: 'br', bg: '#facc15', text: '#15803d' },
             { code: 'URU', name: 'Uruguay', iso: 'uy', bg: '#60a5fa', text: '#0f172a' },
@@ -1807,8 +1869,6 @@
         const FLAG_ISO = {};
         COUNTRIES.forEach(c => { FLAG_ISO[c.code] = c.iso; });
 
-        // Escudos de las selecciones que se suman (mismo origen que los anteriores).
-        // Si alguna imagen no carga, se muestra la sigla de respaldo.
         const footyLogo = (slug) => `https://assets.footylogos.com/logos/${slug}/${slug}-logo-footylogos.svg`;
         Object.entries({
             BEL: 'belgium', SUI: 'switzerland', DEN: 'denmark', SWE: 'sweden', NOR: 'norway',
@@ -1829,7 +1889,6 @@
             return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
 
-        // Bandera del país (no el escudo). Si no hay bandera disponible, muestra la sigla.
         function flagMarkup(team, cls = 'w-6 h-4') {
             const code = String(team.code || '').replace(/[^A-Z0-9]/gi, '').slice(0, 3).toUpperCase();
             const iso = String(team.flag || FLAG_ISO[team.code] || '').toLowerCase();
@@ -1843,7 +1902,7 @@
         let regSelectedCode = '';
 
         function normalizeText(s) {
-            return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
         }
 
         function renderCountryGrid() {
@@ -1910,7 +1969,7 @@
 
             box.style.setProperty('--team', team.colorBg);
             box.innerHTML = `
-                ${teamLogoMarkup({ ...team, name: escHtml(team.name) }, 'w-14 h-14')}
+                ${teamLogoMarkup({ ...team, name: escHtml(team.name) }, 'w-12 h-12 sm:w-14 sm:h-14')}
                 <div class="min-w-0">
                     <div class="reg-preview-name">${escHtml(team.name)}</div>
                     <div class="reg-preview-meta">${flagMarkup(team, 'w-6 h-4')}<span>${escHtml(team.code)}</span></div>
@@ -1948,7 +2007,6 @@
                 text = parts[3];
             }
 
-            // Si ya existe el mismo país, le agregamos distintivo (Ej: Argentina B)
             const sameCountryCount = state.teams.filter(t => t.name.startsWith(name)).length;
             if (sameCountryCount > 0) {
                 name = `${name} (${sameCountryCount + 1})`;
@@ -1981,7 +2039,6 @@
             saveState();
             renderSetupTeams();
 
-            // Limpiar inputs de jugadores
             document.getElementById('player1').value = '';
             document.getElementById('player2').value = '';
             document.getElementById('player3').value = '';
@@ -2009,23 +2066,23 @@
 
             empty.classList.add('hidden');
             grid.innerHTML = state.teams.map((t, idx) => `
-                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
-                        <div class="flex items-center space-x-2.5">
-                            ${teamLogoMarkup(t, 'w-12 h-12')}
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm leading-tight">${t.name}</h4>
+                <div class="border border-slate-200 rounded-xl p-3.5 sm:p-4 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
+                        <div class="flex items-center space-x-2.5 min-w-0">
+                            ${teamLogoMarkup(t, 'w-11 h-11 sm:w-12 sm:h-12')}
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-slate-900 text-sm leading-tight truncate">${t.name}</h4>
                                 <span class="text-[11px] text-slate-400 font-semibold">Equipo #${idx + 1}</span>
                             </div>
                         </div>
-                        <button onclick="removeTeam('${t.id}')" class="text-slate-400 hover:text-rose-600 p-1 transition" title="Eliminar equipo">
+                        <button onclick="removeTeam('${t.id}')" class="text-slate-400 hover:text-rose-600 p-1.5 transition shrink-0" title="Eliminar equipo">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                         </button>
                     </div>
                     <ul class="space-y-1 text-xs text-slate-600 font-medium">
                         ${t.players.map((p, i) => `
                             <li class="flex items-center space-x-2">
-                                <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px] flex items-center justify-center">${i + 1}</span>
+                                <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px] flex items-center justify-center shrink-0">${i + 1}</span>
                                 <span class="truncate">${p.name}</span>
                             </li>
                         `).join('')}
@@ -2074,12 +2131,11 @@
             return copy;
         }
 
-        // Genera un fixture equilibrado por Fechas (Método Round-Robin / Berger)
         function generateBalancedSchedule(teamIds, groupName) {
             let list = shuffleArray(teamIds);
             const isOdd = list.length % 2 !== 0;
             if (isOdd) {
-                list.push('BYE'); // Equipo fantasma para fecha libre si son impares
+                list.push('BYE');
             }
 
             const n = list.length;
@@ -2203,7 +2259,7 @@
             document.getElementById('btn-reset').classList.remove('hidden');
 
             document.getElementById('header-status').textContent = 
-                state.format === 'LEAGUE' ? 'Formato Liga (Todos contra Todos)' : `Formato Copa (${state.cupGroupsCount} Grupos)`;
+                state.format === 'LEAGUE' ? 'Formato Liga' : `Formato Copa (${state.cupGroupsCount} Grupos)`;
 
             renderAllTournamentViews();
         }
@@ -2233,11 +2289,11 @@
             }
 
             document.querySelectorAll('.nav-btn-m').forEach(btn => {
-                btn.className = "nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-bold text-slate-300";
+                btn.className = "nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-bold text-slate-300 whitespace-nowrap";
             });
             const activeBtnM = document.getElementById('m-btn-' + tabId);
             if (activeBtnM) {
-                activeBtnM.className = "nav-btn-m font-sport text-base tracking-wider px-3.5 py-1 rounded font-extrabold bg-[#00e676] text-slate-950";
+                activeBtnM.className = "nav-btn-m flex-1 font-sport text-base tracking-wider px-2.5 py-1.5 rounded-lg font-extrabold bg-[#00e676] text-slate-950 whitespace-nowrap";
             }
 
             renderAllTournamentViews();
@@ -2269,8 +2325,8 @@
             const allActive = selectedRoundFilter === 'ALL';
 
             let buttonsHtml = `
-                <button onclick="setRoundFilter('ALL')" class="shrink-0 font-sport text-base tracking-wider px-4 py-1.5 rounded-xl font-extrabold uppercase transition flex items-center space-x-2 ${allActive ? 'bg-[#090a0f] text-[#00e676] shadow-md border border-[#00e676]/50' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
-                    <span>Todas las Fechas</span>
+                <button onclick="setRoundFilter('ALL')" class="shrink-0 font-sport text-base tracking-wider px-3.5 py-1.5 rounded-xl font-extrabold uppercase transition flex items-center space-x-2 ${allActive ? 'bg-[#090a0f] text-[#00e676] shadow-md border border-[#00e676]/50' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                    <span>Todas</span>
                     <span class="text-[11px] px-1.5 py-0.2 rounded ${allActive ? 'bg-white/10 text-white' : 'bg-slate-200 text-slate-600'}">${totalPlayed}/${state.matches.length}</span>
                 </button>
             `;
@@ -2307,61 +2363,61 @@
             const mvpInfo = m.mvpId ? getPlayer(m.mvpId) : null;
 
             return `
-                <div onclick="openMatchModal('${m.id}', false)" class="cursor-pointer border-2 ${m.played ? 'border-slate-200 bg-white' : 'border-slate-200/80 bg-slate-50/70'} hover:border-[#00b4d8] rounded-xl p-3.5 transition shadow-sm hover:shadow-md">
-                    <div class="flex justify-between items-center text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
+                <div onclick="openMatchModal('${m.id}', false)" class="cursor-pointer border-2 ${m.played ? 'border-slate-200 bg-white' : 'border-slate-200/80 bg-slate-50/70'} hover:border-[#00b4d8] rounded-xl p-3 sm:p-3.5 transition shadow-sm hover:shadow-md">
+                    <div class="flex justify-between items-center text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
                         <span>${m.round ? `Fecha ${m.round} • ` : ''}${idxLabel}</span>
                         <span class="${m.played ? 'text-slate-950 bg-[#00e676] px-2 py-0.5 rounded' : 'text-[#ff1e42] bg-[#ff1e42]/10 px-2 py-0.5 rounded'}">
                             ${m.played ? 'Finalizado' : (m.id === nextMatchId ? '● Próximo' : 'Por Jugar')}
                         </span>
                     </div>
 
-                    <div class="flex items-start justify-between">
+                    <div class="flex items-start justify-between gap-1.5">
                         <!-- Local -->
-                        <div class="flex items-start space-x-2 flex-1 min-w-0">
-                            ${teamLogoMarkup(home, 'w-11 h-11')}
+                        <div class="flex items-start space-x-1.5 sm:space-x-2 flex-1 min-w-0">
+                            ${teamLogoMarkup(home, 'w-9 h-9 sm:w-11 sm:h-11')}
                             <div class="min-w-0">
-                                <div class="flex items-center space-x-1.5 min-w-0">
-                                    <span class="font-sport text-xl font-extrabold text-slate-900 truncate leading-tight">${home.name}</span>
-                                    ${homePos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded shrink-0">${homePos}°</span>` : ''}
+                                <div class="flex items-center space-x-1 sm:space-x-1.5 min-w-0">
+                                    <span class="font-sport text-lg sm:text-xl font-extrabold text-slate-900 truncate leading-tight">${home.name}</span>
+                                    ${homePos ? `<span class="text-[9px] sm:text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1 sm:px-1.5 py-0.5 rounded shrink-0">${homePos}°</span>` : ''}
                                 </div>
                                 ${m.played && homeScorers.length > 0 ? `
-                                    <div class="text-[11px] text-slate-500 font-normal leading-snug mt-0.5 space-y-0.5">
-                                        ${homeScorers.map(s => `<div>⚽ ${s}</div>`).join('')}
+                                    <div class="text-[10px] sm:text-[11px] text-slate-500 font-normal leading-snug mt-0.5 space-y-0.5">
+                                        ${homeScorers.map(s => `<div class="truncate">⚽ ${s}</div>`).join('')}
                                     </div>
                                 ` : ''}
                             </div>
                         </div>
 
                         <!-- Marcador estilo TV FIFA 26 -->
-                        <div class="px-3 flex items-center space-x-1.5 shrink-0">
+                        <div class="px-1.5 sm:px-3 flex items-center space-x-1 sm:space-x-1.5 shrink-0">
                             ${m.played ? `
-                                <span class="font-sport text-2xl font-black w-8 py-0.5 rounded bg-slate-950 text-center ${m.homeScore > m.awayScore ? 'text-[#00e676]' : 'text-white'}">${m.homeScore}</span>
+                                <span class="font-sport text-xl sm:text-2xl font-black w-7 sm:w-8 py-0.5 rounded bg-slate-950 text-center ${m.homeScore > m.awayScore ? 'text-[#00e676]' : 'text-white'}">${m.homeScore}</span>
                                 <span class="text-xs text-slate-400 font-bold">:</span>
-                                <span class="font-sport text-2xl font-black w-8 py-0.5 rounded bg-slate-950 text-center ${m.awayScore > m.homeScore ? 'text-[#00e676]' : 'text-white'}">${m.awayScore}</span>
+                                <span class="font-sport text-xl sm:text-2xl font-black w-7 sm:w-8 py-0.5 rounded bg-slate-950 text-center ${m.awayScore > m.homeScore ? 'text-[#00e676]' : 'text-white'}">${m.awayScore}</span>
                             ` : `
-                                <span class="font-sport text-sm font-black text-white bg-slate-950 px-3 py-1 rounded tracking-widest">VS</span>
+                                <span class="font-sport text-xs sm:text-sm font-black text-white bg-slate-950 px-2.5 sm:px-3 py-1 rounded tracking-widest">VS</span>
                             `}
                         </div>
 
                         <!-- Visitante -->
-                        <div class="flex items-start justify-end space-x-2 flex-1 text-right min-w-0">
+                        <div class="flex items-start justify-end space-x-1.5 sm:space-x-2 flex-1 text-right min-w-0">
                             <div class="min-w-0">
-                                <div class="flex items-center justify-end space-x-1.5 min-w-0">
-                                    ${awayPos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded shrink-0">${awayPos}°</span>` : ''}
-                                    <span class="font-sport text-xl font-extrabold text-slate-900 truncate leading-tight">${away.name}</span>
+                                <div class="flex items-center justify-end space-x-1 sm:space-x-1.5 min-w-0">
+                                    ${awayPos ? `<span class="text-[9px] sm:text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1 sm:px-1.5 py-0.5 rounded shrink-0">${awayPos}°</span>` : ''}
+                                    <span class="font-sport text-lg sm:text-xl font-extrabold text-slate-900 truncate leading-tight">${away.name}</span>
                                 </div>
                                 ${m.played && awayScorers.length > 0 ? `
-                                    <div class="text-[11px] text-slate-500 font-normal leading-snug mt-0.5 space-y-0.5">
-                                        ${awayScorers.map(s => `<div>${s} ⚽</div>`).join('')}
+                                    <div class="text-[10px] sm:text-[11px] text-slate-500 font-normal leading-snug mt-0.5 space-y-0.5">
+                                        ${awayScorers.map(s => `<div class="truncate">${s} ⚽</div>`).join('')}
                                     </div>
                                 ` : ''}
                             </div>
-                            ${teamLogoMarkup(away, 'w-11 h-11')}
+                            ${teamLogoMarkup(away, 'w-9 h-9 sm:w-11 sm:h-11')}
                         </div>
                     </div>
 
                     ${m.played && mvpInfo ? `
-                        <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-end items-center text-[11px] text-slate-500">
+                        <div class="mt-2 pt-2 border-t border-slate-100 flex justify-end items-center text-[11px] text-slate-500">
                             <span class="bg-[#090a0f] text-[#00b4d8] font-extrabold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">MVP: ${mvpInfo.name}</span>
                         </div>
                     ` : ''}
@@ -2369,7 +2425,6 @@
             `;
         }
 
-        // Formatea los goleadores de un lado ('home' o 'away') incluyendo el minuto exacto de cada gol
         function formatTeamMatchScorersWithMinutes(m, side) {
             if (!m || !m.played) return [];
             const teamObj = side === 'home' ? getTeam(m.homeId) : getTeam(m.awayId);
@@ -2411,7 +2466,6 @@
                 );
             }
 
-            // Compatibilidad con partidos guardados sin registro de minuto
             let fallback = [];
             if (m.goals) {
                 teamObj.players.forEach(p => {
@@ -2424,11 +2478,9 @@
             return fallback;
         }
 
-        // Formatea los goleadores incluyendo el minuto exacto de cada gol
         function formatMatchScorersWithMinutes(m) {
             if (!m || !m.played) return [];
 
-            // Si el partido tiene eventos con minuto registrados
             if (Array.isArray(m.goalEvents) && m.goalEvents.length > 0) {
                 const grouped = [];
                 const mapByKey = {};
@@ -2456,7 +2508,6 @@
                 return grouped.map(item => `${item.label} (${item.minutes.join(', ')})`);
             }
 
-            // Compatibilidad con partidos guardados anteriormente sin registro de minuto
             let fallback = [];
             if (m.goals) {
                 Object.entries(m.goals).forEach(([pid, qty]) => {
@@ -2487,21 +2538,19 @@
                 if (roundsToShow.length === 0) {
                     return `
                         <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden ${state.format === 'LEAGUE' ? 'md:col-span-2' : ''}">
-                            <div class="wc26-panel-header px-5 py-3.5 flex justify-between items-center">
-                                <h3 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
-                                <span class="text-xs text-slate-300 font-extrabold uppercase tracking-wider">Sin partidos en esta fecha</span>
+                            <div class="wc26-panel-header px-4 sm:px-5 py-3.5 flex justify-between items-center">
+                                <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
+                                <span class="text-xs text-slate-300 font-extrabold uppercase tracking-wider">Sin partidos</span>
                             </div>
                             <div class="p-6 text-center text-xs text-slate-400">Esta zona no tiene encuentros programados para la Fecha ${selectedRoundFilter}.</div>
                         </div>
                     `;
                 }
 
-                // Construir bloques divididos por Fecha (Fecha 1, Fecha 2, etc.)
                 const roundsBlocksHtml = roundsToShow.map(roundNum => {
                     const roundMatches = allGroupMatches.filter(m => (m.round || 1) === roundNum);
                     const playedInRound = roundMatches.filter(m => m.played).length;
 
-                    // Detectar si algún equipo del grupo queda Libre en esta fecha (grupos impares)
                     const activeTeamIds = new Set();
                     roundMatches.forEach(m => {
                         activeTeamIds.add(m.homeId);
@@ -2519,21 +2568,21 @@
 
                     return `
                         <div class="space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl border-l-4 border-[#00b4d8]">
-                                <div class="flex items-center space-x-2.5">
-                                    <span class="font-sport text-xl font-black uppercase tracking-wider text-[#00e676]">Fecha ${roundNum}</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-3.5 sm:px-4 py-2 rounded-xl border-l-4 border-[#00b4d8]">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-sport text-lg sm:text-xl font-black uppercase tracking-wider text-[#00e676]">Fecha ${roundNum}</span>
                                     <span class="text-[11px] text-slate-300 font-bold uppercase tracking-wider">(${playedInRound}/${roundMatches.length} Jugados)</span>
                                 </div>
                                 ${byeTeams.length > 0 ? `
                                     <div class="flex items-center space-x-1.5 text-xs">
-                                        <span class="text-amber-400 font-extrabold uppercase tracking-wider text-[11px]">Fecha Libre:</span>
+                                        <span class="text-amber-400 font-extrabold uppercase tracking-wider text-[10px] sm:text-[11px]">Libre:</span>
                                         ${byeTeams.map(bt => `
                                             <span style="background-color:${bt.colorBg}; color:${bt.colorText}" class="font-sport text-xs font-extrabold px-2 py-0.5 rounded">${bt.code} ${bt.name}</span>
                                         `).join('')}
                                     </div>
                                 ` : ''}
                             </div>
-                            <div class="grid grid-cols-1 ${state.format === 'LEAGUE' ? 'md:grid-cols-2' : ''} gap-3">
+                            <div class="grid grid-cols-1 ${state.format === 'LEAGUE' ? 'md:grid-cols-2' : ''} gap-2.5 sm:gap-3">
                                 ${cardsHtml}
                             </div>
                         </div>
@@ -2546,13 +2595,13 @@
 
                 return `
                     <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden ${state.format === 'LEAGUE' ? 'md:col-span-2' : ''}">
-                        <div class="wc26-panel-header px-5 py-3.5 flex justify-between items-center">
-                            <h3 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
-                            <span class="text-xs text-[#00e676] font-extrabold uppercase tracking-wider">
+                        <div class="wc26-panel-header px-4 sm:px-5 py-3.5 flex justify-between items-center gap-2">
+                            <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
+                            <span class="text-[11px] sm:text-xs text-[#00e676] font-extrabold uppercase tracking-wider">
                                 ${selectedRoundFilter === 'ALL' ? `${allGroupMatches.length} Partidos (${roundsInGroup.length} Fechas)` : `Fecha ${selectedRoundFilter} • ${shownMatchesCount} Partidos`}
                             </span>
                         </div>
-                        <div class="p-4 space-y-5">
+                        <div class="p-3 sm:p-4 space-y-4 sm:space-y-5">
                             ${roundsBlocksHtml}
                         </div>
                     </div>
@@ -2584,13 +2633,11 @@
             const team = getTeam(teamId);
             if (!team) return;
 
-            // Encontrar su grupo y posición actual
             const group = state.groups.find(g => g.teamIds.includes(teamId)) || state.groups[0];
             const standings = group ? calculateGroupStandings(group) : [];
             const posIndex = standings.findIndex(s => s.team.id === teamId);
             const teamStats = posIndex !== -1 ? standings[posIndex] : { pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, dg: 0, pts: 0 };
 
-            // Cabecera
             const badge = document.getElementById('th-badge');
             badge.textContent = team.code;
             badge.style.backgroundColor = team.colorBg;
@@ -2600,7 +2647,6 @@
             document.getElementById('th-group').textContent = group ? group.name : '';
             document.getElementById('th-pos-badge').textContent = posIndex !== -1 ? `Posición #${posIndex + 1}` : 'Sin Posición';
 
-            // Estadísticas de la Selección
             document.getElementById('th-stats-bar').innerHTML = `
                 <div><div class="text-[10px] text-slate-400 font-bold uppercase">PTS</div><div class="font-sport text-2xl font-black text-[#00e676]">${teamStats.pts}</div></div>
                 <div><div class="text-[10px] text-slate-400 font-bold uppercase">PJ</div><div class="font-sport text-2xl font-bold">${teamStats.pj}</div></div>
@@ -2612,7 +2658,6 @@
                 <div><div class="text-[10px] text-slate-400 font-bold uppercase">DG</div><div class="font-sport text-2xl font-bold">${teamStats.dg > 0 ? '+' + teamStats.dg : teamStats.dg}</div></div>
             `;
 
-            // Goles y MVPs de los 3 jugadores
             const allPlayed = [...state.matches.filter(m => m.played), ...state.knockoutMatches.filter(m => m.played)];
             document.getElementById('th-players-list').innerHTML = team.players.map(p => {
                 let pGoals = 0;
@@ -2622,17 +2667,16 @@
                     if (m.mvpId === p.id) pMvps += 1;
                 });
                 return `
-                    <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+                    <div class="bg-white p-2 rounded-lg border border-slate-200 text-center min-w-0">
                         <div class="text-xs font-extrabold text-slate-900 truncate">${p.name}</div>
-                        <div class="flex items-center justify-center space-x-2 mt-1 text-[11px] font-bold">
-                            <span class="text-emerald-700">${pGoals} Goles</span>
-                            ${pMvps > 0 ? `<span class="bg-amber-100 text-amber-900 px-1.5 rounded text-[10px]">${pMvps} MVP</span>` : ''}
+                        <div class="flex flex-wrap items-center justify-center gap-1 mt-1 text-[11px] font-bold">
+                            <span class="text-emerald-700">${pGoals}G</span>
+                            ${pMvps > 0 ? `<span class="bg-amber-100 text-amber-900 px-1 rounded text-[10px]">${pMvps} MVP</span>` : ''}
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // Recolectar todos los partidos de este equipo (Fase Regular + Fase Final)
             const teamRegularMatches = state.matches
                 .filter(m => m.homeId === teamId || m.awayId === teamId)
                 .map(m => ({ ...m, isKnockout: false }));
@@ -2649,11 +2693,10 @@
             document.getElementById('th-played-count').textContent = `${playedMatches.length} Jugados`;
             document.getElementById('th-upcoming-count').textContent = `${upcomingMatches.length} Pendientes`;
 
-            // Renderizar Historial de Jugados
             const playedContainer = document.getElementById('th-played-list');
             if (playedMatches.length === 0) {
                 playedContainer.innerHTML = `
-                    <div class="text-center py-10 text-xs text-slate-400">
+                    <div class="text-center py-8 text-xs text-slate-400">
                         Esta selección aún no ha disputado ningún partido en el torneo.
                     </div>
                 `;
@@ -2681,30 +2724,27 @@
                         ? m.stageName
                         : `${m.groupName}${m.round ? ` • Fecha ${m.round}` : ''}`;
 
-                    // Goleadores del partido con minuto
                     const scorersText = formatMatchScorersWithMinutes(m);
 
                     return `
-                        <div onclick="openMatchFromHistory('${m.id}', ${m.isKnockout})" class="cursor-pointer bg-white rounded-xl p-3.5 border-2 ${cardBorder} hover:border-[#00b4d8] transition shadow-sm">
+                        <div onclick="openMatchFromHistory('${m.id}', ${m.isKnockout})" class="cursor-pointer bg-white rounded-xl p-3 border-2 ${cardBorder} hover:border-[#00b4d8] transition shadow-sm">
                             <div class="flex justify-between items-center mb-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${stageLabel}</span>
+                                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${stageLabel}</span>
                                 ${resultBadge}
                             </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
-                                    ${teamLogoMarkup(team, 'w-9 h-9')}
-                                    <span class="font-sport text-lg font-extrabold text-slate-900">${team.name}</span>
-                                    ${getTeamPosition(team.id) ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${getTeamPosition(team.id)}°</span>` : ''}
+                            <div class="flex items-center justify-between gap-1.5">
+                                <div class="flex items-center space-x-1.5 min-w-0 flex-1">
+                                    ${teamLogoMarkup(team, 'w-8 h-8')}
+                                    <span class="font-sport text-base sm:text-lg font-extrabold text-slate-900 truncate">${team.name}</span>
                                 </div>
-                                <div class="px-3 flex items-center space-x-1.5">
-                                    <span class="font-sport text-2xl font-black px-2.5 py-0.5 rounded bg-slate-950 text-[#00e676]">${myGoals}</span>
+                                <div class="px-1.5 flex items-center space-x-1 shrink-0">
+                                    <span class="font-sport text-xl font-black px-2 py-0.5 rounded bg-slate-950 text-[#00e676]">${myGoals}</span>
                                     <span class="text-xs text-slate-400 font-bold">-</span>
-                                    <span class="font-sport text-2xl font-black px-2.5 py-0.5 rounded bg-slate-950 text-white">${rivalGoals}</span>
+                                    <span class="font-sport text-xl font-black px-2 py-0.5 rounded bg-slate-950 text-white">${rivalGoals}</span>
                                 </div>
-                                <div class="flex items-center space-x-2 text-right">
-                                    ${rival && getTeamPosition(rival.id) ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${getTeamPosition(rival.id)}°</span>` : ''}
-                                    <span class="font-sport text-lg font-extrabold text-slate-900">${rival ? rival.name : 'TBD'}</span>
-                                    ${rival ? `${teamLogoMarkup(rival, 'w-9 h-9')}` : ''}
+                                <div class="flex items-center justify-end space-x-1.5 min-w-0 flex-1 text-right">
+                                    <span class="font-sport text-base sm:text-lg font-extrabold text-slate-900 truncate">${rival ? rival.name : 'TBD'}</span>
+                                    ${rival ? `${teamLogoMarkup(rival, 'w-8 h-8')}` : ''}
                                 </div>
                             </div>
                             ${scorersText.length > 0 ? `
@@ -2717,11 +2757,10 @@
                 }).join('');
             }
 
-            // Renderizar Próximos Partidos
             const upcomingContainer = document.getElementById('th-upcoming-list');
             if (upcomingMatches.length === 0) {
                 upcomingContainer.innerHTML = `
-                    <div class="text-center py-10 text-xs text-slate-400">
+                    <div class="text-center py-8 text-xs text-slate-400">
                         No quedan partidos pendientes programados para esta selección.
                     </div>
                 `;
@@ -2735,25 +2774,23 @@
                         : `${m.groupName}${m.round ? ` • Fecha ${m.round}` : ''}`;
 
                     return `
-                        <div onclick="${rival ? `openMatchFromHistory('${m.id}', ${m.isKnockout})` : ''}" class="${rival ? 'cursor-pointer hover:border-[#00b4d8]' : 'opacity-70'} bg-white rounded-xl p-3.5 border-2 border-slate-200 transition shadow-sm">
+                        <div onclick="${rival ? `openMatchFromHistory('${m.id}', ${m.isKnockout})` : ''}" class="${rival ? 'cursor-pointer hover:border-[#00b4d8]' : 'opacity-70'} bg-white rounded-xl p-3 border-2 border-slate-200 transition shadow-sm">
                             <div class="flex justify-between items-center mb-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#00b4d8]">${stageLabel}</span>
+                                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#00b4d8]">${stageLabel}</span>
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
-                                    ${idx === 0 ? 'Próximo Partido' : 'Por Jugar'}
+                                    ${idx === 0 ? 'Próximo' : 'Por Jugar'}
                                 </span>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
-                                    ${teamLogoMarkup(team, 'w-9 h-9')}
-                                    <span class="font-sport text-lg font-extrabold text-slate-900">${team.name}</span>
-                                    ${getTeamPosition(team.id) ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${getTeamPosition(team.id)}°</span>` : ''}
+                            <div class="flex items-center justify-between gap-1.5">
+                                <div class="flex items-center space-x-1.5 min-w-0 flex-1">
+                                    ${teamLogoMarkup(team, 'w-8 h-8')}
+                                    <span class="font-sport text-base sm:text-lg font-extrabold text-slate-900 truncate">${team.name}</span>
                                 </div>
-                                <span class="font-sport text-xs font-black text-white bg-slate-950 px-2.5 py-1 rounded tracking-widest">VS</span>
-                                <div class="flex items-center space-x-2 text-right">
+                                <span class="font-sport text-xs font-black text-white bg-slate-950 px-2 py-0.5 rounded tracking-widest shrink-0">VS</span>
+                                <div class="flex items-center justify-end space-x-1.5 min-w-0 flex-1 text-right">
                                     ${rival ? `
-                                        ${getTeamPosition(rival.id) ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${getTeamPosition(rival.id)}°</span>` : ''}
-                                        <span class="font-sport text-lg font-extrabold text-slate-900">${rival.name}</span>
-                                        ${teamLogoMarkup(rival, 'w-9 h-9')}
+                                        <span class="font-sport text-base sm:text-lg font-extrabold text-slate-900 truncate">${rival.name}</span>
+                                        ${teamLogoMarkup(rival, 'w-8 h-8')}
                                     ` : `<span class="text-xs text-slate-400 italic">Rival a definir</span>`}
                                 </div>
                             </div>
@@ -2771,15 +2808,12 @@
             const totalConfiguredSeconds = baseTotalSeconds + timerAddedSeconds;
             const elapsedSeconds = Math.max(0, totalConfiguredSeconds - timerRemainingSeconds);
 
-            // Si estamos en tiempo agregado (ya pasaron los minutos reglamentarios)
             if (elapsedSeconds > baseTotalSeconds) {
                 const extraElapsed = elapsedSeconds - baseTotalSeconds;
                 const extraMin = Math.max(1, Math.ceil(extraElapsed / 60));
                 return `${timerBaseMinutes}+${extraMin}'`;
             }
 
-            // En tiempo reglamentario: si faltan 9 min de 10 (60s transcurridos) -> 1'
-            // Si recién empieza (0s transcurridos) -> 1'
             const regMinute = elapsedSeconds === 0
                 ? 1
                 : Math.min(timerBaseMinutes, Math.ceil(elapsedSeconds / 60));
@@ -2805,7 +2839,6 @@
             modalExtraGoals = { ...(match.extraGoals || { home: 0, away: 0 }) };
             modalGoalEvents = Array.isArray(match.goalEvents) ? match.goalEvents.map(e => ({ ...e })) : [];
 
-            // Si había goles cargados previamente sin eventos, reconstruir eventos básicos
             if (modalGoalEvents.length === 0) {
                 home.players.forEach(p => {
                     const qty = modalTempGoals[p.id] || 0;
@@ -2831,13 +2864,13 @@
                 match.groupName ? `${match.groupName}${match.round ? ` • Fecha ${match.round}` : ''}` : match.stageName;
             
             const homeBadge = document.getElementById('modal-home-badge');
-            homeBadge.innerHTML = teamLogoMarkup(home, 'w-16 h-16');
+            homeBadge.innerHTML = teamLogoMarkup(home, 'w-12 h-12 sm:w-16 sm:h-16');
             const homePos = getTeamPosition(home.id);
             document.getElementById('modal-home-name').textContent = homePos ? `${home.name} (${homePos}°)` : home.name;
             document.getElementById('modal-home-list-title').textContent = `Jugadores ${home.name}`;
 
             const awayBadge = document.getElementById('modal-away-badge');
-            awayBadge.innerHTML = teamLogoMarkup(away, 'w-16 h-16');
+            awayBadge.innerHTML = teamLogoMarkup(away, 'w-12 h-12 sm:w-16 sm:h-16');
             const awayPos = getTeamPosition(away.id);
             document.getElementById('modal-away-name').textContent = awayPos ? `${away.name} (${awayPos}°)` : away.name;
             document.getElementById('modal-away-list-title').textContent = `Jugadores ${away.name}`;
@@ -2945,10 +2978,10 @@
 
             if (timerRunning) {
                 toggleBtn.textContent = "Pausar";
-                toggleBtn.className = "bg-amber-400 hover:bg-amber-300 text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-lg transition shadow";
+                toggleBtn.className = "bg-amber-400 hover:bg-amber-300 text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-lg transition shadow";
             } else {
                 toggleBtn.textContent = timerRemainingSeconds < (timerBaseMinutes * 60 + timerAddedSeconds) && timerRemainingSeconds > 0 ? "Reanudar" : "Iniciar";
-                toggleBtn.className = "bg-[#00e676] hover:bg-[#00c865] text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-lg transition shadow";
+                toggleBtn.className = "bg-[#00e676] hover:bg-[#00c865] text-slate-950 font-sport text-base font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-lg transition shadow";
             }
         }
 
@@ -3047,15 +3080,15 @@
                     .filter(ev => ev.playerId === p.id && ev.minute && ev.minute !== '-')
                     .map(ev => ev.minute);
                 return `
-                    <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                    <div class="flex items-center justify-between bg-white p-2.5 sm:p-2 rounded-lg border border-slate-200">
                         <div class="min-w-0 pr-2">
-                            <div class="text-xs font-bold text-slate-800 truncate">${p.name}</div>
+                            <div class="text-sm sm:text-xs font-bold text-slate-800 truncate">${p.name}</div>
                             <div id="goal-mins-${p.id}" class="${mins.length > 0 ? '' : 'hidden'} text-[10px] text-slate-400 font-normal leading-tight mt-0.5">${mins.join(', ')}</div>
                         </div>
                         <div class="flex items-center space-x-2 shrink-0">
-                            <button type="button" onclick="changePlayerGoal('${p.id}', -1)" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">-</button>
-                            <span id="goal-count-${p.id}" class="w-6 text-center font-sport text-xl font-bold text-emerald-700">${count}</span>
-                            <button type="button" onclick="changePlayerGoal('${p.id}', 1)" class="w-7 h-7 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center transition">+</button>
+                            <button type="button" onclick="changePlayerGoal('${p.id}', -1)" class="w-9 h-9 sm:w-7 sm:h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base sm:text-sm flex items-center justify-center transition">-</button>
+                            <span id="goal-count-${p.id}" class="w-6 text-center font-sport text-2xl sm:text-xl font-bold text-emerald-700">${count}</span>
+                            <button type="button" onclick="changePlayerGoal('${p.id}', 1)" class="w-9 h-9 sm:w-7 sm:h-7 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-sm flex items-center justify-center transition">+</button>
                         </div>
                     </div>
                 `;
@@ -3082,7 +3115,6 @@
                     minute: minuteLabel
                 });
             } else if (delta < 0) {
-                // Eliminar el último gol registrado de este jugador
                 for (let i = modalGoalEvents.length - 1; i >= 0; i--) {
                     if (modalGoalEvents[i].playerId === playerId) {
                         modalGoalEvents.splice(i, 1);
@@ -3253,7 +3285,6 @@
                 .filter(m => m.groupName === group.name && m.played)
                 .sort((a, b) => (a.round || 1) - (b.round || 1));
 
-            // Forma reciente (V / E / D) por equipo, en orden de fecha
             groupMatches.forEach(m => {
                 const hs = stats[m.homeId];
                 const as = stats[m.awayId];
@@ -3306,28 +3337,28 @@
                 const rows = calculateGroupStandings(group);
                 return `
                     <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
-                        <div class="wc26-panel-header px-6 py-4 flex justify-between items-center">
-                            <h3 class="font-sport text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
-                            <span class="text-xs text-[#00e676] font-extrabold uppercase tracking-wider">
+                        <div class="wc26-panel-header px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center gap-2">
+                            <h3 class="font-sport text-xl sm:text-2xl font-extrabold text-white uppercase tracking-wider">${group.name}</h3>
+                            <span class="text-[11px] sm:text-xs text-[#00e676] font-extrabold uppercase tracking-wider">
                                 ${cutoff > 0 ? `Clasifican Top ${cutoff}` : 'Título Directo'}
                             </span>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-base tracking-wider uppercase border-b border-slate-200">
-                                        <th class="py-3 px-4 font-extrabold w-12 text-center">Pos</th>
-                                        <th class="py-3 px-4 font-extrabold">Selección (Clic para ver fixture)</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">PJ</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">G</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">E</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">P</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">GF</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">GC</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">DG</th>
-                                        <th class="py-3 px-3 font-extrabold text-center">Forma</th>
-                                        <th class="py-3 px-4 font-black text-center bg-slate-950 text-[#00e676]">PTS</th>
-                                        <th class="py-3 px-4 font-extrabold text-right">Estado</th>
+                                    <tr class="bg-slate-950/5 text-slate-700 font-sport text-sm sm:text-base tracking-wider uppercase border-b border-slate-200">
+                                        <th class="py-2.5 sm:py-3 px-2 sm:px-4 font-extrabold w-9 sm:w-12 text-center">#</th>
+                                        <th class="py-2.5 sm:py-3 px-2 sm:px-4 font-extrabold">Selección</th>
+                                        <th class="py-2.5 sm:py-3 px-1.5 sm:px-3 font-extrabold text-center">PJ</th>
+                                        <th class="hidden sm:table-cell py-3 px-3 font-extrabold text-center">G</th>
+                                        <th class="hidden sm:table-cell py-3 px-3 font-extrabold text-center">E</th>
+                                        <th class="hidden sm:table-cell py-3 px-3 font-extrabold text-center">P</th>
+                                        <th class="hidden md:table-cell py-3 px-3 font-extrabold text-center">GF</th>
+                                        <th class="hidden md:table-cell py-3 px-3 font-extrabold text-center">GC</th>
+                                        <th class="py-2.5 sm:py-3 px-1.5 sm:px-3 font-extrabold text-center">DG</th>
+                                        <th class="hidden lg:table-cell py-3 px-3 font-extrabold text-center">Forma</th>
+                                        <th class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-black text-center bg-slate-950 text-[#00e676]">PTS</th>
+                                        <th class="hidden sm:table-cell py-3 px-4 font-extrabold text-right">Estado</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-sm">
@@ -3336,37 +3367,35 @@
                                         const isQualifying = cutoff > 0 ? pos <= cutoff : pos === 1;
                                         return `
                                             <tr onclick="openTeamHistoryModal('${r.team.id}')" class="group cursor-pointer ${isQualifying ? 'bg-[#00e676]/5' : ''} hover:bg-[#00b4d8]/10 transition">
-                                                <td class="py-3.5 px-4 font-bold text-center">
+                                                <td class="py-3 px-2 sm:px-4 font-bold text-center">
                                                     <span class="w-6 h-6 rounded-md font-sport text-base inline-flex items-center justify-center font-black ${isQualifying ? 'bg-[#00e676] text-slate-950' : 'bg-slate-200 text-slate-700'}">
                                                         ${pos}
                                                     </span>
                                                 </td>
-                                                <td class="py-3.5 px-4">
-                                                    <div class="flex items-center justify-between">
-                                                        <div class="flex items-center space-x-3">
-                                                            ${teamLogoMarkup(r.team, 'w-11 h-11')}
-                                                            <div>
-                                                                <div class="font-sport text-xl font-extrabold text-slate-950 group-hover:text-[#00b4d8] transition leading-none flex items-center space-x-2">
-                                                                    <span>${r.team.name}</span>
-                                                                    <span class="text-[10px] font-sans font-extrabold uppercase tracking-wider bg-slate-900 text-[#00e676] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition">Ver Partidos &rarr;</span>
-                                                                </div>
-                                                                <div class="text-[11px] text-slate-400 mt-0.5">${r.team.players.map(p => p.name).join(', ')}</div>
+                                                <td class="py-3 px-2 sm:px-4 max-w-[165px] sm:max-w-none">
+                                                    <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                                                        ${teamLogoMarkup(r.team, 'w-9 h-9 sm:w-11 sm:h-11')}
+                                                        <div class="min-w-0">
+                                                            <div class="font-sport text-lg sm:text-xl font-extrabold text-slate-950 group-hover:text-[#00b4d8] transition leading-none flex items-center space-x-2">
+                                                                <span class="truncate">${r.team.name}</span>
+                                                                <span class="hidden sm:inline-block text-[10px] font-sans font-extrabold uppercase tracking-wider bg-slate-900 text-[#00e676] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition">Ver Partidos &rarr;</span>
                                                             </div>
+                                                            <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 truncate">${r.team.players.map(p => p.name).join(', ')}</div>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td class="py-3.5 px-3 text-center font-bold">${r.pj}</td>
-                                                <td class="py-3.5 px-3 text-center text-emerald-700 font-bold">${r.pg}</td>
-                                                <td class="py-3.5 px-3 text-center text-slate-500 font-semibold">${r.pe}</td>
-                                                <td class="py-3.5 px-3 text-center text-[#ff1e42] font-semibold">${r.pp}</td>
-                                                <td class="py-3.5 px-3 text-center text-slate-600">${r.gf}</td>
-                                                <td class="py-3.5 px-3 text-center text-slate-600">${r.gc}</td>
-                                                <td class="py-3.5 px-3 text-center font-bold ${r.dg > 0 ? 'text-emerald-700' : r.dg < 0 ? 'text-[#ff1e42]' : 'text-slate-500'}">
+                                                <td class="py-3 px-1.5 sm:px-3 text-center font-bold">${r.pj}</td>
+                                                <td class="hidden sm:table-cell py-3.5 px-3 text-center text-emerald-700 font-bold">${r.pg}</td>
+                                                <td class="hidden sm:table-cell py-3.5 px-3 text-center text-slate-500 font-semibold">${r.pe}</td>
+                                                <td class="hidden sm:table-cell py-3.5 px-3 text-center text-[#ff1e42] font-semibold">${r.pp}</td>
+                                                <td class="hidden md:table-cell py-3.5 px-3 text-center text-slate-600">${r.gf}</td>
+                                                <td class="hidden md:table-cell py-3.5 px-3 text-center text-slate-600">${r.gc}</td>
+                                                <td class="py-3 px-1.5 sm:px-3 text-center font-bold ${r.dg > 0 ? 'text-emerald-700' : r.dg < 0 ? 'text-[#ff1e42]' : 'text-slate-500'}">
                                                     ${r.dg > 0 ? '+' + r.dg : r.dg}
                                                 </td>
-                                                <td class="py-3.5 px-3 text-center whitespace-nowrap">${formDots(r.form)}</td>
-                                                <td class="py-3.5 px-4 text-center font-sport text-2xl font-black bg-slate-950 text-white">${r.pts}</td>
-                                                <td class="py-3.5 px-4 text-right">
+                                                <td class="hidden lg:table-cell py-3.5 px-3 text-center whitespace-nowrap">${formDots(r.form)}</td>
+                                                <td class="py-3 px-2.5 sm:px-4 text-center font-sport text-xl sm:text-2xl font-black bg-slate-950 text-white">${r.pts}</td>
+                                                <td class="hidden sm:table-cell py-3.5 px-4 text-right">
                                                     ${isQualifying ? `
                                                         <span class="inline-block bg-[#00e676] text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">
                                                             ${cutoff === 0 ? 'Líder Campeón' : 'Clasificando'}
@@ -3427,15 +3456,15 @@
             } else {
                 scorersBody.innerHTML = scorersList.map((s, idx) => `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 font-bold text-center text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-4 font-bold text-slate-900">${s.name}</td>
-                        <td class="py-3 px-4">
-                            <span class="inline-flex items-center space-x-2">
-                                ${flagMarkup(s.team, 'w-7 h-[18px]')}
+                        <td class="py-3 px-2.5 sm:px-4 font-bold text-center text-slate-500">${idx + 1}</td>
+                        <td class="py-3 px-2.5 sm:px-4 font-bold text-slate-900">${s.name}</td>
+                        <td class="py-3 px-2.5 sm:px-4">
+                            <span class="inline-flex items-center space-x-1.5 sm:space-x-2">
+                                ${flagMarkup(s.team, 'w-6 h-4 sm:w-7 sm:h-[18px]')}
                                 <span class="text-xs text-slate-600 font-medium">${s.team.name}</span>
                             </span>
                         </td>
-                        <td class="py-3 px-4 text-center font-sport text-2xl font-bold text-emerald-700">${s.goals}</td>
+                        <td class="py-3 px-2.5 sm:px-4 text-center font-sport text-2xl font-bold text-emerald-700">${s.goals}</td>
                     </tr>
                 `).join('');
             }
@@ -3451,11 +3480,11 @@
             } else {
                 mvpBody.innerHTML = mvpList.map(m => `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4">
+                        <td class="py-3 px-3 sm:px-4">
                             <div class="font-bold text-slate-900">${m.name}</div>
                             <div class="text-[11px] text-slate-500">${m.team.name} (${m.team.code})</div>
                         </td>
-                        <td class="py-3 px-4 text-center">
+                        <td class="py-3 px-3 sm:px-4 text-center">
                             <span class="bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-full text-xs">${m.count} MVP</span>
                         </td>
                     </tr>
@@ -3633,7 +3662,7 @@
 
             if (state.knockoutMatches.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-3 bg-white p-10 rounded-xl text-center border border-slate-200 space-y-3">
+                    <div class="col-span-3 bg-white p-8 sm:p-10 rounded-xl text-center border border-slate-200 space-y-3">
                         <h4 class="font-sport text-2xl text-slate-800 uppercase">Las llaves aún no han sido generadas</h4>
                         <p class="text-xs text-slate-500 max-w-md mx-auto">Puedes generar los cruces en cualquier momento haciendo clic en el botón superior para ver cómo quedarían las llaves con los puntos actuales.</p>
                         <button onclick="generateKnockoutPhase(true)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs uppercase px-5 py-2.5 rounded-lg shadow">Armar Llaves Ahora</button>
@@ -3658,14 +3687,14 @@
                 { code: 'F', title: 'Gran Final', matches: state.knockoutMatches.filter(m => m.stage === 'F') }
             ].filter(st => st.matches.length > 0);
 
-            container.className = `grid grid-cols-1 md:grid-cols-${stages.length} gap-6 items-center`;
+            container.className = `grid grid-cols-1 md:grid-cols-${stages.length} gap-5 sm:gap-6 items-center`;
 
             container.innerHTML = stages.map(st => `
-                <div class="space-y-4">
-                    <div class="wc26-panel-header text-white px-4 py-2.5 rounded-xl font-sport text-2xl font-extrabold uppercase tracking-wider text-center shadow">
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="wc26-panel-header text-white px-4 py-2.5 rounded-xl font-sport text-xl sm:text-2xl font-extrabold uppercase tracking-wider text-center shadow">
                         ${st.title}
                     </div>
-                    <div class="space-y-4">
+                    <div class="space-y-3 sm:space-y-4">
                         ${st.matches.map(m => renderKnockoutCard(m)).join('')}
                     </div>
                 </div>
@@ -3680,34 +3709,34 @@
             const awayPos = away ? getTeamPosition(away.id) : null;
 
             return `
-                <div onclick="${ready ? `openMatchModal('${m.id}', true)` : ''}" class="${ready ? 'cursor-pointer hover:border-[#00b4d8]' : 'opacity-75'} bg-white rounded-2xl border-2 ${m.stage === 'F' ? 'border-[#d4af37] shadow-lg' : 'border-slate-200 shadow-sm'} p-4 transition space-y-3">
+                <div onclick="${ready ? `openMatchModal('${m.id}', true)` : ''}" class="${ready ? 'cursor-pointer hover:border-[#00b4d8]' : 'opacity-75'} bg-white rounded-2xl border-2 ${m.stage === 'F' ? 'border-[#d4af37] shadow-lg' : 'border-slate-200 shadow-sm'} p-3.5 sm:p-4 transition space-y-2.5 sm:space-y-3">
                     <div class="flex justify-between items-center text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                         <span>${m.stageName}</span>
                         <span class="${m.played ? 'text-slate-950 bg-[#00e676] px-2 py-0.5 rounded' : 'text-[#ff1e42]'}">${m.played ? 'Finalizado' : ready ? 'Cargar Resultado' : 'Esperando rivales'}</span>
                     </div>
 
                     <!-- Equipo 1 -->
-                    <div class="flex items-center justify-between p-2.5 rounded-xl ${m.winnerId && m.winnerId === m.homeId ? 'bg-[#00e676]/15 border border-[#00e676]' : 'bg-slate-50'}">
-                        <div class="flex items-center space-x-2">
+                    <div class="flex items-center justify-between p-2 sm:p-2.5 rounded-xl ${m.winnerId && m.winnerId === m.homeId ? 'bg-[#00e676]/15 border border-[#00e676]' : 'bg-slate-50'}">
+                        <div class="flex items-center space-x-2 min-w-0">
                             ${home ? `
-                                ${teamLogoMarkup(home, 'w-11 h-11')}
-                                <span class="font-sport text-xl font-extrabold text-slate-950">${home.name}</span>
-                                ${homePos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${homePos}°</span>` : ''}
+                                ${teamLogoMarkup(home, 'w-9 h-9 sm:w-11 sm:h-11')}
+                                <span class="font-sport text-lg sm:text-xl font-extrabold text-slate-950 truncate">${home.name}</span>
+                                ${homePos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded shrink-0">${homePos}°</span>` : ''}
                             ` : `<span class="text-xs text-slate-400 italic">A definir...</span>`}
                         </div>
-                        <span class="font-sport text-2xl font-black text-slate-950">${m.played ? m.homeScore : '-'}</span>
+                        <span class="font-sport text-2xl font-black text-slate-950 pl-2 shrink-0">${m.played ? m.homeScore : '-'}</span>
                     </div>
 
                     <!-- Equipo 2 -->
-                    <div class="flex items-center justify-between p-2.5 rounded-xl ${m.winnerId && m.winnerId === m.awayId ? 'bg-[#00e676]/15 border border-[#00e676]' : 'bg-slate-50'}">
-                        <div class="flex items-center space-x-2">
+                    <div class="flex items-center justify-between p-2 sm:p-2.5 rounded-xl ${m.winnerId && m.winnerId === m.awayId ? 'bg-[#00e676]/15 border border-[#00e676]' : 'bg-slate-50'}">
+                        <div class="flex items-center space-x-2 min-w-0">
                             ${away ? `
-                                ${teamLogoMarkup(away, 'w-11 h-11')}
-                                <span class="font-sport text-xl font-extrabold text-slate-950">${away.name}</span>
-                                ${awayPos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${awayPos}°</span>` : ''}
+                                ${teamLogoMarkup(away, 'w-9 h-9 sm:w-11 sm:h-11')}
+                                <span class="font-sport text-lg sm:text-xl font-extrabold text-slate-950 truncate">${away.name}</span>
+                                ${awayPos ? `<span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded shrink-0">${awayPos}°</span>` : ''}
                             ` : `<span class="text-xs text-slate-400 italic">A definir...</span>`}
                         </div>
-                        <span class="font-sport text-2xl font-black text-slate-950">${m.played ? m.awayScore : '-'}</span>
+                        <span class="font-sport text-2xl font-black text-slate-950 pl-2 shrink-0">${m.played ? m.awayScore : '-'}</span>
                     </div>
 
                     ${m.played && m.homeScore === m.awayScore && m.winnerId ? `
